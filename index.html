@@ -98,6 +98,7 @@
   .prat-feedback p { font-size:12px; color:#555; line-height:1.5; margin-bottom:10px; }
   .back-link { background:none; border:none; color:#888; font-size:13px; padding:0; margin-bottom:14px; }
 </style>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body>
 
@@ -106,8 +107,14 @@
   <div class="box">
     <h1>TEAP</h1>
     <p>English With Denise</p>
-    <input id="input-name" type="text" placeholder="Seu nome">
-    <button onclick="doLogin()">Entrar</button>
+    <div id="login-google">
+      <div id="g-btn" style="display:flex;justify-content:center;min-height:44px"></div>
+      <div id="login-msg" style="font-size:12px;color:#c0392b;margin-top:12px;min-height:16px"></div>
+    </div>
+    <div id="login-name" style="display:none">
+      <input id="input-name" type="text" placeholder="Seu nome">
+      <button onclick="doLogin()">Entrar</button>
+    </div>
   </div>
 </div>
 
@@ -288,150 +295,1114 @@ Glossary: Manure = animal excretions; Load = quantity; Scarcity = insufficiency;
 
 const PRATICA = {
   "Localização": [
-    { area: "Agrárias",
-      texto: "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
-      enunciado: "According to the text, what transformed people into food consumers?",
-      alternativas: { A: "The invention of cooking equipment.", B: "The separation between food production and food consumption.", C: "The increase in agricultural production.", D: "The reduction in transportation costs.", E: "The development of refrigeration technologies." },
-      correta: "B" },
-    { area: "Saúde",
-      texto: "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
-      enunciado: "According to the text, why do many people fail to undergo cognitive screening?",
-      alternativas: { A: "The tests are too expensive.", B: "The tests require hospitalization.", C: "They have limited access or do not want the inconvenience.", D: "The tests are considered inaccurate.", E: "Only elderly people are allowed to take them." },
-      correta: "C" },
-    { area: "Exatas / Tecnologia",
-      texto: "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
-      enunciado: "According to the text, how are users increasingly interacting with software?",
-      alternativas: { A: "Only through touchscreens.", B: "By avoiding all forms of digital interaction.", C: "By talking to software, delegating tasks, or allowing it to work in the background.", D: "Exclusively through keyboards and mice.", E: "By replacing software with physical devices." },
-      correta: "C" },
-    { area: "Humanas / Ciências Ambientais",
-      texto: "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
-      enunciado: "According to the text, the term \"reality distortion field\" was originally created to describe",
-      alternativas: { A: "a political strategy used by world leaders.", B: "the effects of climate change on society.", C: "the brainwashing abilities of an alien species in Star Trek.", D: "a scientific theory about environmental protection.", E: "the influence of social media on public opinion." },
-      correta: "C" },
-    { area: "Ciências Ambientais",
-      texto: "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
-      enunciado: "According to the text, what is the main cause of current climate change?",
-      alternativas: { A: "Seasonal weather variations.", B: "Human activities that increase greenhouse gases.", C: "The Earth's natural cooling process.", D: "Changes in the Sun's energy output.", E: "The Industrial Revolution alone." },
-      correta: "B" },
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "According to the text, what remains relatively unchanged despite the passage of human history?",
+      "alternativas": {
+        "A": "Political systems.",
+        "B": "Human technology.",
+        "C": "The Earth's overall appearance.",
+        "D": "Human beliefs.",
+        "E": "World economies."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
+      "enunciado": "According to the text, what transformed people into food consumers?",
+      "alternativas": {
+        "A": "The invention of cooking equipment.",
+        "B": "The separation between food production and food consumption.",
+        "C": "The increase in agricultural production.",
+        "D": "The reduction in transportation costs.",
+        "E": "The development of refrigeration technologies."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
+      "enunciado": "According to the text, why do many people fail to undergo cognitive screening?",
+      "alternativas": {
+        "A": "The tests are too expensive.",
+        "B": "The tests require hospitalization.",
+        "C": "They have limited access or do not want the inconvenience.",
+        "D": "The tests are considered inaccurate.",
+        "E": "Only elderly people are allowed to take them."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
+      "enunciado": "According to the text, how are users increasingly interacting with software?",
+      "alternativas": {
+        "A": "Only through touchscreens.",
+        "B": "By avoiding all forms of digital interaction.",
+        "C": "By talking to software, delegating tasks, or allowing it to work in the background.",
+        "D": "Exclusively through keyboards and mice.",
+        "E": "By replacing software with physical devices."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Humanas / Ciências Ambientais",
+      "texto": "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
+      "enunciado": "According to the text, the term \"reality distortion field\" was originally created to describe",
+      "alternativas": {
+        "A": "a political strategy used by world leaders.",
+        "B": "the effects of climate change on society.",
+        "C": "the brainwashing abilities of an alien species in Star Trek.",
+        "D": "a scientific theory about environmental protection.",
+        "E": "the influence of social media on public opinion."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
+      "enunciado": "According to the text, what is the main cause of current climate change?",
+      "alternativas": {
+        "A": "Seasonal weather variations.",
+        "B": "Human activities that increase greenhouse gases.",
+        "C": "The Earth's natural cooling process.",
+        "D": "Changes in the Sun's energy output.",
+        "E": "The Industrial Revolution alone."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "According to the text, how many hours of sleep do experts recommend for most adults?",
+      "alternativas": {
+        "A": "Exactly eight hours.",
+        "B": "Between seven and nine hours.",
+        "C": "Between six and eight hours.",
+        "D": "Between five and seven hours.",
+        "E": "More than ten hours."
+      },
+      "correta": "B",
+      "explicacao": "O texto diz: \"Experts recommend that most adults sleep between seven and nine hours a night\". É uma informação explícita — basta localizá-la."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "According to the text, what do strips of wildflowers along field edges give to pollinators?",
+      "alternativas": {
+        "A": "Higher yields.",
+        "B": "Protection from farmers.",
+        "C": "Pesticides and water.",
+        "D": "A place to grow crops.",
+        "E": "Food and shelter."
+      },
+      "correta": "E",
+      "explicacao": "O texto afirma: \"Planting strips of wildflowers along field edges gives pollinators food and shelter\"."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "According to the text, what do recommendation systems compare a person's past behavior with?",
+      "alternativas": {
+        "A": "The behavior of millions of other users.",
+        "B": "The person's age and location.",
+        "C": "The opinions of professional critics.",
+        "D": "The prices of similar products.",
+        "E": "The person's future plans."
+      },
+      "correta": "A",
+      "explicacao": "Trecho: \"These systems compare a person's past behavior... with the behavior of millions of other users.\""
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "According to the text, for how long does the student in the example study on each of four different days?",
+      "alternativas": {
+        "A": "Thirty minutes.",
+        "B": "Two hours.",
+        "C": "Ten minutes.",
+        "D": "One hour.",
+        "E": "Four hours."
+      },
+      "correta": "A",
+      "explicacao": "Trecho: \"A student who studies for thirty minutes on each of four different days...\". Atenção: \"two hours\" é o tempo do estudante que estuda tudo de uma vez."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "According to the text, what do central banks typically do when inflation rises?",
+      "alternativas": {
+        "A": "They raise interest rates.",
+        "B": "They reduce unemployment.",
+        "C": "They lower interest rates.",
+        "D": "They stop businesses from planning.",
+        "E": "They print more money."
+      },
+      "correta": "A",
+      "explicacao": "Trecho: \"Central banks typically respond to rising inflation by raising interest rates.\""
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "According to the text, what do trees release that helps cool the air?",
+      "alternativas": {
+        "A": "Sunlight.",
+        "B": "Heat.",
+        "C": "Shade.",
+        "D": "Water vapor.",
+        "E": "Concrete."
+      },
+      "correta": "D",
+      "explicacao": "Trecho: \"Trees provide shade and release water vapor, which cools the air around them.\" Atenção: a sombra é fornecida, não \"liberada\"."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "According to the text, which type of illness do antibiotics NOT help against?",
+      "alternativas": {
+        "A": "Infections in the twentieth century.",
+        "B": "Viral illnesses.",
+        "C": "Illnesses caused by resistant bacteria only.",
+        "D": "All bacterial infections.",
+        "E": "Deadly infections."
+      },
+      "correta": "B",
+      "explicacao": "Trecho: \"viral illnesses like colds, against which these drugs are useless\". Antibióticos agem sobre bactérias, não sobre vírus."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "According to the text, who is usually credited with introducing movable-type printing in Europe?",
+      "alternativas": {
+        "A": "Johannes Gutenberg.",
+        "B": "A group of historians.",
+        "C": "A scholar from a university.",
+        "D": "An unknown Italian printer.",
+        "E": "A monk from a monastery."
+      },
+      "correta": "A",
+      "explicacao": "Trecho: \"usually credited to Johannes Gutenberg around 1450\"."
+    }
   ],
   "Referência Pronominal": [
-    { enunciado: "Ao identificar a que um pronome como 'it' ou 'they' se refere, a estratégia mais confiável é:",
-      alternativas: { A: "O primeiro substantivo do texto, sempre", B: "O título do parágrafo", C: "O elemento mais próximo, semântica e sintaticamente compatível, mencionado antes", D: "Sempre o sujeito da primeira frase do texto" },
-      correta: "C",
-      explicacao: "Referência pronominal exige concordância de número/gênero E proximidade — nunca assuma que é sempre o primeiro substantivo do texto." },
-    { area: "Saúde",
-      texto: "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
-      enunciado: "In the sentence \"They can’t replace the standard test...\", the pronoun \"They\" refers to",
-      alternativas: { A: "patients.", B: "clinicians.", C: "self-administered assessment products.", D: "scientific tests.", E: "lifestyle changes." },
-      correta: "C" },
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "In the sentence \"We inherit the conviction that our age is somehow different from every age that came before it\", the pronoun \"it\" refers to",
+      "alternativas": {
+        "A": "our age.",
+        "B": "the conviction.",
+        "C": "every age.",
+        "D": "history.",
+        "E": "humanity."
+      },
+      "correta": "C"
+    },
+    {
+      "enunciado": "Ao identificar a que um pronome como 'it' ou 'they' se refere, a estratégia mais confiável é:",
+      "alternativas": {
+        "A": "O primeiro substantivo do texto, sempre",
+        "B": "O título do parágrafo",
+        "C": "O elemento mais próximo, semântica e sintaticamente compatível, mencionado antes",
+        "D": "Sempre o sujeito da primeira frase do texto"
+      },
+      "correta": "C",
+      "explicacao": "Referência pronominal exige concordância de número/gênero E proximidade — nunca assuma que é sempre o primeiro substantivo do texto."
+    },
+    {
+      "area": "Saúde",
+      "texto": "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
+      "enunciado": "In the sentence \"They can’t replace the standard test...\", the pronoun \"They\" refers to",
+      "alternativas": {
+        "A": "patients.",
+        "B": "clinicians.",
+        "C": "self-administered assessment products.",
+        "D": "scientific tests.",
+        "E": "lifestyle changes."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "In the sentence \"...students who sleep after studying tend to remember more than those who stay awake all night\", the word \"those\" refers to",
+      "alternativas": {
+        "A": "experts",
+        "B": "connections",
+        "C": "memories",
+        "D": "hours",
+        "E": "students"
+      },
+      "correta": "E",
+      "explicacao": "\"Those who stay awake\" retoma \"students\": os estudantes que dormem são comparados aos estudantes que ficam acordados."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "In the sentence \"Without them, yields of fruits, nuts and many vegetables would fall sharply\", the pronoun \"them\" refers to",
+      "alternativas": {
+        "A": "farmers",
+        "B": "fruits and nuts",
+        "C": "animal pollinators",
+        "D": "food crops",
+        "E": "pesticides"
+      },
+      "correta": "C",
+      "explicacao": "A frase anterior fala de culturas que dependem de \"animal pollinators\". \"Without them\" = sem os polinizadores, a produção cai."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "In the sentence \"If people with similar habits enjoyed a product, the system suggests it to you as well\", the pronoun \"it\" refers to",
+      "alternativas": {
+        "A": "a person",
+        "B": "a habit",
+        "C": "the behavior",
+        "D": "a product",
+        "E": "the system"
+      },
+      "correta": "D",
+      "explicacao": "O sistema sugere a você o mesmo produto que as pessoas com hábitos parecidos gostaram: \"it\" = \"a product\"."
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "In the sentence \"Each time we return to a topic after a delay, the effort of recalling it strengthens memory\", the pronoun \"it\" refers to",
+      "alternativas": {
+        "A": "a century",
+        "B": "the effort",
+        "C": "memory",
+        "D": "a delay",
+        "E": "a topic"
+      },
+      "correta": "E",
+      "explicacao": "Recordamos o tópico ao qual voltamos: \"recalling it\" = recalling the topic."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "In the sentence \"When it occurs, each unit of money buys fewer goods and services than before\", the pronoun \"it\" refers to",
+      "alternativas": {
+        "A": "inflation",
+        "B": "a business",
+        "C": "an economy",
+        "D": "a price",
+        "E": "money"
+      },
+      "correta": "A",
+      "explicacao": "\"It\" retoma o assunto da frase anterior: \"Inflation is a general rise in prices\"."
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "In the sentence \"Light-colored roofs reflect more sunlight than dark ones\", the word \"ones\" refers to",
+      "alternativas": {
+        "A": "roofs",
+        "B": "neighborhoods",
+        "C": "trees",
+        "D": "planners",
+        "E": "cities"
+      },
+      "correta": "A",
+      "explicacao": "\"Dark ones\" = dark roofs: o texto compara telhados claros com telhados escuros."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "In the sentence \"...meaning that drugs that once killed them no longer work\", the pronoun \"them\" refers to",
+      "alternativas": {
+        "A": "mutations",
+        "B": "infections",
+        "C": "patients",
+        "D": "doctors",
+        "E": "bacteria"
+      },
+      "correta": "E",
+      "explicacao": "Os remédios que antes matavam as bactérias deixaram de funcionar. \"Them\" = \"many bacteria\"."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "In the sentence \"...and their prices gradually fell\", the word \"their\" refers to",
+      "alternativas": {
+        "A": "ideas",
+        "B": "readers",
+        "C": "monasteries",
+        "D": "books",
+        "E": "scholars"
+      },
+      "correta": "D",
+      "explicacao": "A frase anterior: \"Books could now be produced faster... and their prices gradually fell\". Os preços caíram: os preços dos livros."
+    }
   ],
   "Vocabulário": [
-    { area: "Agrárias",
-      texto: "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
-      enunciado: "In the sentence \"diets were narrowly local\", the word \"narrowly\" is closest in meaning to",
-      alternativas: { A: "completely.", B: "mainly.", C: "widely.", D: "quickly.", E: "carefully." },
-      correta: "B" },
-    { area: "Saúde",
-      texto: "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
-      enunciado: "In the sentence \"they can serve as supplementary data\", the word \"supplementary\" is closest in meaning to",
-      alternativas: { A: "unnecessary.", B: "additional.", C: "scientific.", D: "complex.", E: "official." },
-      correta: "B" },
-    { area: "Exatas / Tecnologia",
-      texto: "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
-      enunciado: "In the sentence \"the fundamental contract between a person and a product is in flux\", the expression \"in flux\" is closest in meaning to",
-      alternativas: { A: "permanently established.", B: "under constant change.", C: "carefully protected.", D: "legally defined.", E: "difficult to understand." },
-      correta: "B" },
-    { area: "Humanas / Ciências Ambientais",
-      texto: "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
-      enunciado: "In the sentence \"gain ardent followers\", the word \"ardent\" is closest in meaning to",
-      alternativas: { A: "indifferent.", B: "skeptical.", C: "enthusiastic.", D: "temporary.", E: "reluctant." },
-      correta: "C" },
-    { area: "Ciências Ambientais",
-      texto: "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
-      enunciado: "In the sentence \"our planet’s climate system is rapidly destabilizing\", the word \"destabilizing\" is closest in meaning to",
-      alternativas: { A: "improving.", B: "strengthening.", C: "becoming less stable.", D: "recovering.", E: "cooling." },
-      correta: "C" },
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "In the sentence \"The oceans shimmer in blue\", the word \"shimmer\" is closest in meaning to",
+      "alternativas": {
+        "A": "disappear.",
+        "B": "shine softly.",
+        "C": "freeze.",
+        "D": "overflow.",
+        "E": "darken."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
+      "enunciado": "In the sentence \"diets were narrowly local\", the word \"narrowly\" is closest in meaning to",
+      "alternativas": {
+        "A": "completely.",
+        "B": "mainly.",
+        "C": "widely.",
+        "D": "quickly.",
+        "E": "carefully."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
+      "enunciado": "In the sentence \"they can serve as supplementary data\", the word \"supplementary\" is closest in meaning to",
+      "alternativas": {
+        "A": "unnecessary.",
+        "B": "additional.",
+        "C": "scientific.",
+        "D": "complex.",
+        "E": "official."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
+      "enunciado": "In the sentence \"the fundamental contract between a person and a product is in flux\", the expression \"in flux\" is closest in meaning to",
+      "alternativas": {
+        "A": "permanently established.",
+        "B": "under constant change.",
+        "C": "carefully protected.",
+        "D": "legally defined.",
+        "E": "difficult to understand."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Humanas / Ciências Ambientais",
+      "texto": "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
+      "enunciado": "In the sentence \"gain ardent followers\", the word \"ardent\" is closest in meaning to",
+      "alternativas": {
+        "A": "indifferent.",
+        "B": "skeptical.",
+        "C": "enthusiastic.",
+        "D": "temporary.",
+        "E": "reluctant."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
+      "enunciado": "In the sentence \"our planet’s climate system is rapidly destabilizing\", the word \"destabilizing\" is closest in meaning to",
+      "alternativas": {
+        "A": "improving.",
+        "B": "strengthening.",
+        "C": "becoming less stable.",
+        "D": "recovering.",
+        "E": "cooling."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "In the sentence \"...letting weaker ones fade\", the word \"fade\" is closest in meaning to",
+      "alternativas": {
+        "A": "become more important",
+        "B": "move to another place",
+        "C": "change color",
+        "D": "gradually become less strong",
+        "E": "suddenly appear"
+      },
+      "correta": "D",
+      "explicacao": "Aqui \"fade\" é usado de forma figurada: as conexões mais fracas vão enfraquecendo aos poucos. Contraste com \"strengthening the connections that matter\"."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "In the sentence \"...the gains in yield can offset the expense\", the word \"offset\" is closest in meaning to",
+      "alternativas": {
+        "A": "increase",
+        "B": "hide",
+        "C": "delay",
+        "D": "balance out",
+        "E": "ignore"
+      },
+      "correta": "D",
+      "explicacao": "\"Offset\" = compensar. Os ganhos de produtividade compensam (equilibram) o custo das medidas."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "In the sentence \"...may trap them in a narrow set of choices\", the word \"trap\" is closest in meaning to",
+      "alternativas": {
+        "A": "teach",
+        "B": "help",
+        "C": "reward",
+        "D": "protect",
+        "E": "keep stuck"
+      },
+      "correta": "E",
+      "explicacao": "\"Trap\" = prender. O usuário fica preso a um conjunto restrito de opções (\"narrow set of choices\")."
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "In the sentence \"...learning is more durable when study sessions are spaced out\", the word \"durable\" is closest in meaning to",
+      "alternativas": {
+        "A": "quick",
+        "B": "expensive",
+        "C": "long-lasting",
+        "D": "difficult",
+        "E": "unnecessary"
+      },
+      "correta": "C",
+      "explicacao": "\"Durable\" = durável. Aprender de forma durável é reter por mais tempo."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "In the sentence \"...high inflation can be damaging, because it erodes savings\", the word \"erodes\" is closest in meaning to",
+      "alternativas": {
+        "A": "protects",
+        "B": "explains",
+        "C": "hides",
+        "D": "quickly increases",
+        "E": "gradually reduces"
+      },
+      "correta": "E",
+      "explicacao": "\"Erode\" = desgastar aos poucos. A inflação alta vai reduzindo o valor das economias."
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "In the sentence \"...researchers urge cities to prioritize areas where residents have the fewest trees\", the word \"prioritize\" is closest in meaning to",
+      "alternativas": {
+        "A": "admire",
+        "B": "give greater importance to",
+        "C": "remove",
+        "D": "avoid",
+        "E": "forget"
+      },
+      "correta": "B",
+      "explicacao": "\"Prioritize\" = priorizar, dar mais importância. As áreas com menos árvores devem receber atenção primeiro."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "In the sentence \"...doctors urge patients not to demand antibiotics for viral illnesses\", the word \"urge\" is closest in meaning to",
+      "alternativas": {
+        "A": "strongly encourage",
+        "B": "teach in school",
+        "C": "politely ignore",
+        "D": "help to forget",
+        "E": "forbid by law"
+      },
+      "correta": "A",
+      "explicacao": "\"Urge\" = recomendar com insistência, aconselhar fortemente."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "In the sentence \"As a result, ideas circulated more widely than ever before\", the word \"circulated\" is closest in meaning to",
+      "alternativas": {
+        "A": "were hidden",
+        "B": "disappeared",
+        "C": "spread",
+        "D": "were copied by hand",
+        "E": "were forgotten"
+      },
+      "correta": "C",
+      "explicacao": "\"Circulate\" = circular, espalhar-se. O contexto é: ideias chegaram a mais pessoas."
+    }
   ],
   "Compreensão de Sentença": [
-    { area: "Agrárias",
-      texto: "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
-      enunciado: "The sentence \"Everything between is intended to match the supply of food to the demands of consumers\" means that",
-      alternativas: { A: "agriculture controls consumer preferences.", B: "consumers decide how food is produced.", C: "the food system connects food production with consumer needs.", D: "consumers are responsible for food transportation.", E: "food production no longer depends on agriculture." },
-      correta: "C" },
-    { area: "Saúde",
-      texto: "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
-      enunciado: "The sentence \"They can’t replace the standard test, but they can serve as supplementary data\" means that mobile assessments",
-      alternativas: { A: "are more reliable than traditional tests.", B: "should completely replace clinician-administered assessments.", C: "provide additional information but are not substitutes for standard evaluations.", D: "are only useful for entertainment purposes.", E: "eliminate the need for medical professionals." },
-      correta: "C" },
-    { area: "Exatas / Tecnologia",
-      texto: "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
-      enunciado: "The sentence \"The screen is still there, but it’s no longer the primary surface\" suggests that",
-      alternativas: { A: "screens are becoming obsolete.", B: "software is no longer displayed on screens.", C: "user interaction is expanding beyond traditional screen-based interfaces.", D: "companies have stopped developing graphical interfaces.", E: "voice interaction has completely replaced screens." },
-      correta: "C" },
-    { area: "Humanas / Ciências Ambientais",
-      texto: "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
-      enunciado: "The sentence \"whose impact has been chipped away by charismatic politicians, influencers, and media\" suggests that",
-      alternativas: { A: "climate change has become scientifically stronger.", B: "public confidence in climate science has been weakened.", C: "politicians have solved climate change.", D: "influencers have increased scientific awareness.", E: "media organizations have fully supported climate science." },
-      correta: "B" },
-    { area: "Ciências Ambientais",
-      texto: "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
-      enunciado: "The sentence \"But the human race has hurried up this process of natural warming\" means that humans have",
-      alternativas: { A: "completely stopped the greenhouse effect.", B: "accelerated the Earth's natural warming process.", C: "prevented global temperatures from rising.", D: "reduced the amount of greenhouse gases.", E: "replaced the natural greenhouse effect." },
-      correta: "B" },
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "The sentence \"The planet turns with patient indifference\" suggests that",
+      "alternativas": {
+        "A": "Earth reacts to human actions.",
+        "B": "Earth continues its natural cycles regardless of human events.",
+        "C": "nature depends on technological progress.",
+        "D": "Earth's rotation is becoming slower.",
+        "E": "humans control the planet."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
+      "enunciado": "The sentence \"Everything between is intended to match the supply of food to the demands of consumers\" means that",
+      "alternativas": {
+        "A": "agriculture controls consumer preferences.",
+        "B": "consumers decide how food is produced.",
+        "C": "the food system connects food production with consumer needs.",
+        "D": "consumers are responsible for food transportation.",
+        "E": "food production no longer depends on agriculture."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
+      "enunciado": "The sentence \"They can’t replace the standard test, but they can serve as supplementary data\" means that mobile assessments",
+      "alternativas": {
+        "A": "are more reliable than traditional tests.",
+        "B": "should completely replace clinician-administered assessments.",
+        "C": "provide additional information but are not substitutes for standard evaluations.",
+        "D": "are only useful for entertainment purposes.",
+        "E": "eliminate the need for medical professionals."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
+      "enunciado": "The sentence \"The screen is still there, but it’s no longer the primary surface\" suggests that",
+      "alternativas": {
+        "A": "screens are becoming obsolete.",
+        "B": "software is no longer displayed on screens.",
+        "C": "user interaction is expanding beyond traditional screen-based interfaces.",
+        "D": "companies have stopped developing graphical interfaces.",
+        "E": "voice interaction has completely replaced screens."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Humanas / Ciências Ambientais",
+      "texto": "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
+      "enunciado": "The sentence \"whose impact has been chipped away by charismatic politicians, influencers, and media\" suggests that",
+      "alternativas": {
+        "A": "climate change has become scientifically stronger.",
+        "B": "public confidence in climate science has been weakened.",
+        "C": "politicians have solved climate change.",
+        "D": "influencers have increased scientific awareness.",
+        "E": "media organizations have fully supported climate science."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
+      "enunciado": "The sentence \"But the human race has hurried up this process of natural warming\" means that humans have",
+      "alternativas": {
+        "A": "completely stopped the greenhouse effect.",
+        "B": "accelerated the Earth's natural warming process.",
+        "C": "prevented global temperatures from rising.",
+        "D": "reduced the amount of greenhouse gases.",
+        "E": "replaced the natural greenhouse effect."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "The sentence \"Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself\" suggests that",
+      "alternativas": {
+        "A": "people who are tired always have brain damage",
+        "B": "tiredness is the only effect of too little sleep",
+        "C": "lack of sleep over a long period can affect more than a person's energy level",
+        "D": "the brain repairs itself only when people are tired",
+        "E": "sleeping longer makes the brain less able to repair itself"
+      },
+      "correta": "C",
+      "explicacao": "\"Does not only... ; it may...\" indica que há outros efeitos além do cansaço: o cérebro pode ter mais dificuldade de se reparar. A alternativa com \"always\" exagera; \"may\" indica possibilidade."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "The sentence \"Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year\" suggests that",
+      "alternativas": {
+        "A": "insects prefer to eat only one crop",
+        "B": "growing only one crop over large areas reduces the food available to insects",
+        "C": "farmers intentionally remove insects from their fields",
+        "D": "vast areas always contain more insects",
+        "E": "a single crop provides food to insects all year"
+      },
+      "correta": "B",
+      "explicacao": "Uma única cultura em grandes áreas floresce só em uma época; no resto do ano os insetos têm pouco alimento (\"little to eat for most of the year\")."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "The sentence \"A system that only offers more of what users already like may trap them in a narrow set of choices\" suggests that",
+      "alternativas": {
+        "A": "users dislike everything new",
+        "B": "recommendation systems never offer familiar items",
+        "C": "recommending only familiar things can limit what users get to know",
+        "D": "systems should stop collecting data",
+        "E": "users always choose from a narrow set of products"
+      },
+      "correta": "C",
+      "explicacao": "Se o sistema só oferece o que o usuário já gosta, ele diminui a chance de descobrir algo novo — a ideia da frase seguinte."
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "The sentence \"The method feels productive because the information stays fresh for a few hours\" suggests that cramming",
+      "alternativas": {
+        "A": "is only used by students who do not study",
+        "B": "gives students the impression that they are learning well, even though the effect may not last",
+        "C": "is the most effective method according to psychologists",
+        "D": "guarantees that students will remember for years",
+        "E": "makes information fresh for several weeks"
+      },
+      "correta": "B",
+      "explicacao": "\"Feels productive\" indica uma sensação; o texto contrasta isso com a aprendizagem mais duradoura (\"However...\")."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "The sentence \"if rates rise too much, economic growth may slow and unemployment may increase\" suggests that",
+      "alternativas": {
+        "A": "central banks should never change interest rates",
+        "B": "economic growth depends only on interest rates",
+        "C": "higher rates always create jobs",
+        "D": "raising interest rates excessively can have negative effects on the economy",
+        "E": "unemployment never changes when rates rise"
+      },
+      "correta": "D",
+      "explicacao": "A frase fala em custo da estratégia (\"The strategy has a cost\"): se a taxa subir demais, há efeitos negativos como menos crescimento e mais desemprego."
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "The sentence \"Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night\" suggests that",
+      "alternativas": {
+        "A": "asphalt releases heat only during the day",
+        "B": "these materials cool the countryside",
+        "C": "cities become cooler at night because of concrete",
+        "D": "dark roofs reflect most of the sunlight",
+        "E": "these materials help keep cities warm after sunset"
+      },
+      "correta": "E",
+      "explicacao": "Esses materiais absorvem calor de dia e o liberam devagar à noite, o que mantém as cidades quentes depois do pôr do sol."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "The sentence \"Without careful use, experts warn, common infections could once again become difficult to treat\" suggests that",
+      "alternativas": {
+        "A": "common infections are already impossible to treat",
+        "B": "antibiotics should never be used",
+        "C": "if antibiotics are not used carefully, ordinary infections might become hard to cure again",
+        "D": "experts believe infections can no longer be treated",
+        "E": "careful use will make infections more difficult to treat"
+      },
+      "correta": "C",
+      "explicacao": "\"Without careful use\" = condição; \"could\" = possibilidade. A frase é um alerta, não uma afirmação de que já ocorreu."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "The sentence \"Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread\" suggests that",
+      "alternativas": {
+        "A": "historians have stopped studying the period",
+        "B": "few historians believe printing had any effect",
+        "C": "printing made social changes more difficult to spread",
+        "D": "historians agree that printing caused all social changes",
+        "E": "although the exact role of printing is disputed, it is widely accepted that it helped changes spread"
+      },
+      "correta": "E",
+      "explicacao": "\"Debate\" = há discordância sobre o grau de influência; \"few doubt\" = quase todos concordam que a imprensa facilitou a difusão."
+    }
   ],
   "Compreensão de Parágrafo": [
-    { area: "Agrárias",
-      texto: "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
-      enunciado: "According to the paragraph, urbanization contributed to the food system because it",
-      alternativas: { A: "eliminated the need for transportation.", B: "allowed people to grow their own food.", C: "concentrated people, making large markets possible.", D: "reduced food production.", E: "encouraged local diets." },
-      correta: "C" },
-    { area: "Saúde",
-      texto: "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
-      enunciado: "According to the second paragraph, gamification is used because it",
-      alternativas: { A: "replaces scientific validation.", B: "makes cognitive decline easier to cure.", C: "encourages more people to participate in cognitive assessments.", D: "reduces the duration of clinician-administered tests.", E: "guarantees more accurate diagnoses." },
-      correta: "C" },
-    { area: "Exatas / Tecnologia",
-      texto: "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
-      enunciado: "According to the second paragraph, the author argues that the current changes in UX design",
-      alternativas: { A: "are mainly related to visual design trends.", B: "focus on improving dark mode features.", C: "represent fundamental changes in how users interact with technology.", D: "only affect companies developing artificial intelligence.", E: "are expected to disappear in the near future." },
-      correta: "C" },
-    { area: "Humanas / Ciências Ambientais",
-      texto: "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
-      enunciado: "According to the paragraph, the author compares today's public discussion about climate change to Star Trek because",
-      alternativas: { A: "both involve scientific discoveries in space.", B: "both are based on fictional environmental disasters.", C: "both illustrate how people can be influenced to act against their own interests.", D: "both criticize modern technology.", E: "both focus on political leadership." },
-      correta: "C" },
-    { area: "Ciências Ambientais",
-      texto: "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
-      enunciado: "According to the second and third paragraphs, the greenhouse effect",
-      alternativas: { A: "is entirely harmful and should be eliminated.", B: "naturally keeps the Earth warm, but human activities have intensified it.", C: "only began after the Industrial Revolution.", D: "is caused mainly by natural disasters.", E: "no longer affects Earth's climate." },
-      correta: "B" },
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "According to the passage, viewing Earth from space helps readers understand that",
+      "alternativas": {
+        "A": "human history has permanently changed the planet.",
+        "B": "technological progress is Earth's greatest achievement.",
+        "C": "human history represents only a brief moment in Earth's existence.",
+        "D": "continents have changed significantly over time.",
+        "E": "Earth is becoming less stable."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
+      "enunciado": "According to the paragraph, urbanization contributed to the food system because it",
+      "alternativas": {
+        "A": "eliminated the need for transportation.",
+        "B": "allowed people to grow their own food.",
+        "C": "concentrated people, making large markets possible.",
+        "D": "reduced food production.",
+        "E": "encouraged local diets."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Cognitive decline is one of those conditions where the timing of detection matters. Catching it earlier means more time for treatment, planning, and lifestyle change. The standard approach involves the Mini-Mental State Examination or the Montreal Cognitive Assessment. Both are short clinician-administered tests, around 10 minutes long, that walk patients through tasks like recalling a list of words, drawing a clock, and naming objects. But many people who could benefit fail to get screened on time, either because of limited access or simply because they don’t want the trouble.\nTo address the gap, several self-administered assessment products have been developed. They can’t replace the standard test, but they can serve as supplementary data, or as an early warning sign that prompts someone to seek professional help. Some are gamified, because as Michael Hornberger from the University of East Anglia put it: “Very often, people don’t want to participate in scientific tests because they’re boring and dull. We realized that, if we could make something fun but still scientifically valid, that would be a fantastic way to engage lots of people.”",
+      "enunciado": "According to the second paragraph, gamification is used because it",
+      "alternativas": {
+        "A": "replaces scientific validation.",
+        "B": "makes cognitive decline easier to cure.",
+        "C": "encourages more people to participate in cognitive assessments.",
+        "D": "reduces the duration of clinician-administered tests.",
+        "E": "guarantees more accurate diagnoses."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
+      "enunciado": "According to the second paragraph, the author argues that the current changes in UX design",
+      "alternativas": {
+        "A": "are mainly related to visual design trends.",
+        "B": "focus on improving dark mode features.",
+        "C": "represent fundamental changes in how users interact with technology.",
+        "D": "only affect companies developing artificial intelligence.",
+        "E": "are expected to disappear in the near future."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Humanas / Ciências Ambientais",
+      "texto": "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
+      "enunciado": "According to the paragraph, the author compares today's public discussion about climate change to Star Trek because",
+      "alternativas": {
+        "A": "both involve scientific discoveries in space.",
+        "B": "both are based on fictional environmental disasters.",
+        "C": "both illustrate how people can be influenced to act against their own interests.",
+        "D": "both criticize modern technology.",
+        "E": "both focus on political leadership."
+      },
+      "correta": "C"
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
+      "enunciado": "According to the second and third paragraphs, the greenhouse effect",
+      "alternativas": {
+        "A": "is entirely harmful and should be eliminated.",
+        "B": "naturally keeps the Earth warm, but human activities have intensified it.",
+        "C": "only began after the Industrial Revolution.",
+        "D": "is caused mainly by natural disasters.",
+        "E": "no longer affects Earth's climate."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "According to the first paragraph, during deep sleep the brain",
+      "alternativas": {
+        "A": "strengthens important connections and allows less important ones to weaken",
+        "B": "records new patterns of activity from the day",
+        "C": "only prepares to wake up",
+        "D": "removes all memories of the day",
+        "E": "stops all activity until morning"
+      },
+      "correta": "A",
+      "explicacao": "O 1º parágrafo diz que o cérebro \"replays\" a atividade do dia, fortalecendo as conexões importantes e deixando as fracas desaparecerem (consolidação da memória)."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "According to the second paragraph, the measures to protect pollinators",
+      "alternativas": {
+        "A": "are too expensive to be used by farmers",
+        "B": "may be worthwhile because yield gains can cover their cost",
+        "C": "have never been tested in the field",
+        "D": "are free for farmers",
+        "E": "eliminate the need for pollinators"
+      },
+      "correta": "B",
+      "explicacao": "O 2º parágrafo admite que as medidas têm custo (\"cost farmers something\"), mas os estudos indicam que o ganho de produtividade pode compensá-lo."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "According to the second paragraph, engineers are experimenting with surprise because",
+      "alternativas": {
+        "A": "users have asked for less convenience",
+        "B": "systems that only repeat users' tastes may reduce the discovery of new things",
+        "C": "surprise has already improved satisfaction",
+        "D": "users dislike all recommendations",
+        "E": "engineers want to collect less data"
+      },
+      "correta": "B",
+      "explicacao": "O 2º parágrafo explica o problema (poucas descobertas) e diz que, \"therefore\", engenheiros testam a \"surpresa\". O último trecho deixa claro que o efeito ainda está sendo estudado."
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "According to the second paragraph, the spacing effect",
+      "alternativas": {
+        "A": "replaces the need to study",
+        "B": "requires students to study at least two hours a day",
+        "C": "works only when teachers give more tests",
+        "D": "is less effective than studying all at once",
+        "E": "depends on how study time is organized rather than on adding more hours"
+      },
+      "correta": "E",
+      "explicacao": "O texto diz: \"does not require extra hours of study; it only requires planning\"."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "According to the second paragraph, higher interest rates help slow price increases because they",
+      "alternativas": {
+        "A": "make goods cheaper to produce",
+        "B": "make borrowing more expensive and therefore reduce spending",
+        "C": "increase the amount of money in circulation",
+        "D": "reduce the need for central banks",
+        "E": "encourage people to spend more"
+      },
+      "correta": "B",
+      "explicacao": "Cadeia de causa e efeito: taxas maiores → crédito mais caro → menos gastos e investimento → preços sobem mais devagar."
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "According to the first paragraph, the urban heat island effect",
+      "alternativas": {
+        "A": "occurs only in the countryside",
+        "B": "makes cities cooler than the countryside",
+        "C": "becomes more dangerous during heat waves",
+        "D": "is caused mainly by too much vegetation",
+        "E": "is not related to the materials used in cities"
+      },
+      "correta": "C",
+      "explicacao": "Trecho: \"...and it becomes more dangerous during heat waves\"."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "According to the first paragraph, bacteria become resistant because",
+      "alternativas": {
+        "A": "most bacteria survive the antibiotic",
+        "B": "antibiotics create mutations in all bacteria",
+        "C": "bacteria learn from the doctor's prescription",
+        "D": "bacteria stop multiplying after treatment",
+        "E": "a few bacteria with protective mutations survive the antibiotic and multiply"
+      },
+      "correta": "E",
+      "explicacao": "Seleção natural: a maioria morre, mas poucas bactérias com mutações protetoras sobrevivem e se multiplicam."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "According to the second paragraph, one result of printing was that",
+      "alternativas": {
+        "A": "scholars could no longer compare texts",
+        "B": "ideas circulated less widely",
+        "C": "identical copies of texts became impossible to produce",
+        "D": "ordinary readers gained access to material once limited to monasteries and universities",
+        "E": "books became restricted to monasteries and universities"
+      },
+      "correta": "D",
+      "explicacao": "Trecho: \"ordinary readers gained access to material that had once been limited to monasteries and universities\"."
+    }
   ],
   "Ideia Central": [
-    { enunciado: "Qual alternativa melhor descreve a 'ideia central' (main idea) de um texto?",
-      alternativas: { A: "A opinião pessoal do autor sobre o tema", B: "O argumento central que o texto defende do início ao fim", C: "Um exemplo específico citado no segundo parágrafo", D: "A definição técnica de um termo usado no texto" },
-      correta: "B",
-      explicacao: "Ideia central é sempre o argumento guarda-chuva que organiza todo o texto — não um detalhe ou exemplo específico." },
-    { area: "Agrárias",
-      texto: "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
-      enunciado: "The main purpose of the paragraph is to explain",
-      alternativas: { A: "why agriculture became less important over time.", B: "how the development of cities changed the relationship between food production and consumption.", C: "why transportation is the most important part of the food system.", D: "how cooking equipment changed human diets.", E: "why consumers should produce their own food." },
-      correta: "B" },
-    { area: "Exatas / Tecnologia",
-      texto: "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
-      enunciado: "The main idea of the text is that",
-      alternativas: { A: "voice assistants have replaced all digital interfaces.", B: "UX design is evolving because new forms of interaction are changing the relationship between people and software.", C: "traditional interfaces remain the only effective way to interact with technology.", D: "companies should focus exclusively on visual improvements.", E: "artificial intelligence is reducing the importance of UX design." },
-      correta: "B" },
-    { area: "Humanas / Ciências Ambientais",
-      texto: "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
-      enunciado: "The main idea of the text is that",
-      alternativas: { A: "climate change is caused by science fiction.", B: "charismatic individuals can influence public perception, weakening society's response to climate change.", C: "politicians should avoid discussing environmental issues.", D: "Star Trek accurately predicted climate change.", E: "media should replace scientific research." },
-      correta: "B" },
-    { area: "Ciências Ambientais",
-      texto: "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
-      enunciado: "The main purpose of the text is to",
-      alternativas: { A: "explain why climate change is occurring and highlight the role of human activities.", B: "compare different types of natural disasters.", C: "describe the history of the Industrial Revolution.", D: "argue that climate change is a natural process with no human influence.", E: "explain how weather forecasts are produced." },
-      correta: "A" },
-  ],
+    {
+      "area": "Humanas / Filosofia",
+      "texto": "Every generation has imagined itself to be living at the center of history.\nWe inherit the conviction that our age is somehow different from every age that came before it. We celebrate our discoveries, mourn our tragedies, argue over our politics, build our cities, and develop technologies that would have seemed miraculous to our ancestors. We measure our lives against the headlines of the day and often assume that history itself is bending around our particular moment.\nAnd yet there is another way of looking.\nImagine standing far beyond the atmosphere, looking back toward Earth from the quiet darkness of space. The continents are recognizable. The oceans shimmer in blue. White clouds drift across familiar coastlines. Day slips into night without fanfare. Storms gather and dissolve. The planet turns with patient indifference.\nNow imagine looking at that same Earth not only today but one million years ago, 150,000 years ago, 50,000 years ago, 1,000 years ago, and 500 years ago.\nThe perspective barely changes.\nThe Earth remains astonishingly constant even as human history races across its surface.",
+      "enunciado": "The main purpose of the text is to",
+      "alternativas": {
+        "A": "explain the causes of climate change.",
+        "B": "compare different historical civilizations.",
+        "C": "encourage readers to view humanity from a broader and more humble perspective.",
+        "D": "describe Earth's geological history.",
+        "E": "discuss advances in space exploration."
+      },
+      "correta": "C"
+    },
+    {
+      "enunciado": "Qual alternativa melhor descreve a 'ideia central' (main idea) de um texto?",
+      "alternativas": {
+        "A": "A opinião pessoal do autor sobre o tema",
+        "B": "O argumento central que o texto defende do início ao fim",
+        "C": "Um exemplo específico citado no segundo parágrafo",
+        "D": "A definição técnica de um termo usado no texto"
+      },
+      "correta": "B",
+      "explicacao": "Ideia central é sempre o argumento guarda-chuva que organiza todo o texto — não um detalhe ou exemplo específico."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Agriculture sits at one end of the food system, and consumers sit at the other. Everything between is intended to match the supply of food to the demands of consumers. For 99+% of human history, people consumed food, but were not what we would call “consumers.” Due to limited transportation, refrigeration, and cooking equipment, diets were narrowly local. The separation of farming from eating in space and time converted people into (food) consumers. Urbanization meant that food production happened somewhere else. Urbanization also concentrated people geographically and made mass markets and standardization practical and necessary.",
+      "enunciado": "The main purpose of the paragraph is to explain",
+      "alternativas": {
+        "A": "why agriculture became less important over time.",
+        "B": "how the development of cities changed the relationship between food production and consumption.",
+        "C": "why transportation is the most important part of the food system.",
+        "D": "how cooking equipment changed human diets.",
+        "E": "why consumers should produce their own food."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Users today interact with software by talking to it, delegating tasks to it, and increasingly, not interacting with it at all because it’s already handled things in the background. The screen is still there, but it’s no longer the primary surface. The form factor itself, the fundamental contract between a person and a product is in flux.\nThis isn’t a trend piece about dark mode or rounded corners. This is about something more structural: the three new interaction paradigms that are reshaping what UX design actually means, right now, with real companies shipping real products.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "voice assistants have replaced all digital interfaces.",
+        "B": "UX design is evolving because new forms of interaction are changing the relationship between people and software.",
+        "C": "traditional interfaces remain the only effective way to interact with technology.",
+        "D": "companies should focus exclusively on visual improvements.",
+        "E": "artificial intelligence is reducing the importance of UX design."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Humanas / Ciências Ambientais",
+      "texto": "The term “reality distortion field” was a concept originally coined by Star Trek to describe the brainwashing capabilities of an alien species, the Talosians. The term has been used to describe many charismatic figures since, such as Elon Musk, Bill Clinton, and Donald Trump. All of these men have the ability to gain ardent followers via their raw charisma and manipulation of facts. The reality distortion concept also aptly applies to the current discourse surrounding climate change — a sound scientific observation whose impact has been chipped away by charismatic politicians, influencers, and media. Much like the Talosians’ ability to make the members of the USS Enterprise destroy their own ship, our reality distortion field has us destroying the Earth’s fundamental systems.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "climate change is caused by science fiction.",
+        "B": "charismatic individuals can influence public perception, weakening society's response to climate change.",
+        "C": "politicians should avoid discussing environmental issues.",
+        "D": "Star Trek accurately predicted climate change.",
+        "E": "media should replace scientific research."
+      },
+      "correta": "B"
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Climate change is not some far-off prediction for future generations; it is a defining reality of the 21st century. Changing weather patterns, warming temperatures and recurrent natural disasters around the world show that our planet’s climate system is rapidly destabilizing. The impacts of climate change, which is largely caused by human activity, threaten existence of ecosystems, economies and human health. The most important challenge of our time is to understand its causes and to implement fast solutions.\nCentral to this crisis is the greenhouse effect. Of course the earth’s atmosphere traps some of the sun’s heat and keeps the planet warm enough to support life. But the human race has hurried up this process of natural warming.\nSince the Industrial Revolution, human activities have upset the balance of the atmosphere. The burning of fossil fuels for electricity, manufacturing and transport emits massive quantities of greenhouse gases.",
+      "enunciado": "The main purpose of the text is to",
+      "alternativas": {
+        "A": "explain why climate change is occurring and highlight the role of human activities.",
+        "B": "compare different types of natural disasters.",
+        "C": "describe the history of the Industrial Revolution.",
+        "D": "argue that climate change is a natural process with no human influence.",
+        "E": "explain how weather forecasts are produced."
+      },
+      "correta": "A"
+    },
+    {
+      "area": "Saúde",
+      "texto": "Sleep is often treated as downtime, a period when the brain simply switches off. Research suggests the opposite. During deep sleep, the brain replays the patterns of activity it recorded during the day, strengthening the connections that matter and letting weaker ones fade. This process, known as memory consolidation, helps explain why students who sleep after studying tend to remember more than those who stay awake all night.\nSleep also protects the brain from the buildup of waste. While we rest, fluid flows more freely through brain tissue and carries away substances that accumulate while we are awake. Chronic sleep loss, therefore, does not only make people tired; it may leave the brain less able to repair itself. Experts recommend that most adults sleep between seven and nine hours a night, yet surveys show that many fall short of this range.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "sleep is an active process that supports memory and the health of the brain",
+        "B": "most people already sleep the recommended number of hours",
+        "C": "the brain is inactive during sleep",
+        "D": "adults should sleep as little as possible",
+        "E": "memory depends only on studying more hours"
+      },
+      "correta": "A",
+      "explicacao": "O texto começa desmentindo a ideia de que o cérebro \"desliga\" e mostra dois papéis do sono: consolidar memórias e ajudar a limpar resíduos. As outras alternativas contradizem o texto."
+    },
+    {
+      "area": "Agrárias",
+      "texto": "Roughly three quarters of the world's major food crops depend, at least in part, on animal pollinators such as bees, butterflies and beetles. Without them, yields of fruits, nuts and many vegetables would fall sharply, and diets would become less varied and less nutritious. Yet pollinator populations are under pressure. Farmers who plant a single crop across vast areas leave insects with little to eat for most of the year, and some pesticides harm the very insects that crops need.\nSeveral solutions have been tested. Planting strips of wildflowers along field edges gives pollinators food and shelter, and reducing pesticide use during flowering periods lowers the risk of poisoning them. Such measures cost farmers something, but studies indicate that the gains in yield can offset the expense.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "pollinators matter little for most crops",
+        "B": "farmers should stop planting fruits and nuts",
+        "C": "pollinators are essential for food production, and practical actions can help protect them",
+        "D": "pesticides are the only solution for crop protection",
+        "E": "a single crop is the best way to feed insects"
+      },
+      "correta": "C",
+      "explicacao": "O texto mostra a importância dos polinizadores, as ameaças que enfrentam e soluções práticas. Nenhuma das outras alternativas resume o texto."
+    },
+    {
+      "area": "Exatas / Tecnologia",
+      "texto": "Streaming platforms and online shops use recommendation systems to predict what a user might want next. These systems compare a person's past behavior, such as songs played or items purchased, with the behavior of millions of other users. If people with similar habits enjoyed a product, the system suggests it to you as well.\nThe approach is convenient, but it has limits. A system that only offers more of what users already like may trap them in a narrow set of choices, reducing the chance that they discover something new. Engineers are therefore experimenting with ways to add a degree of surprise, for example by occasionally including items that differ from a user's usual taste. Whether this will improve satisfaction is still being studied.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "users prefer systems without any recommendations",
+        "B": "recommendation systems are no longer used by online shops",
+        "C": "surprising items always reduce satisfaction",
+        "D": "recommendation systems are useful but may limit variety, so designers are trying to improve them",
+        "E": "recommendation systems work only for music"
+      },
+      "correta": "D",
+      "explicacao": "O texto explica como os sistemas funcionam, aponta um limite (pouca variedade) e cita tentativas de melhoria."
+    },
+    {
+      "area": "Linguagens / Educação",
+      "texto": "Many students prepare for exams by cramming: reading the same material again and again in one long session the night before. The method feels productive because the information stays fresh for a few hours. However, psychologists have shown for more than a century that learning is more durable when study sessions are spaced out over time. Each time we return to a topic after a delay, the effort of recalling it strengthens memory.\nThis so-called spacing effect does not require extra hours of study; it only requires planning. A student who studies for thirty minutes on each of four different days will usually remember more than one who studies for two hours at once. Teachers can help by distributing review activities throughout a course instead of concentrating them before tests.",
+      "enunciado": "The main purpose of the text is to",
+      "alternativas": {
+        "A": "criticize teachers who give exams",
+        "B": "describe how to prepare for an exam in one night",
+        "C": "prove that memory cannot be improved",
+        "D": "explain why spreading study sessions over time is more effective than cramming",
+        "E": "show that students should study for two hours at once"
+      },
+      "correta": "D",
+      "explicacao": "O texto compara cramming a estudo espaçado e conclui que o espaçamento favorece memória mais duradoura."
+    },
+    {
+      "area": "Sociais Aplicadas / Economia",
+      "texto": "Inflation is a general rise in prices over time. When it occurs, each unit of money buys fewer goods and services than before. Moderate inflation is often seen as normal in a growing economy, but high inflation can be damaging, because it erodes savings and makes it difficult for businesses to plan.\nCentral banks typically respond to rising inflation by raising interest rates. Higher rates make borrowing more expensive, which tends to reduce spending and investment and, in turn, slows the increase in prices. The strategy has a cost, however: if rates rise too much, economic growth may slow and unemployment may increase.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "interest rates should always be as high as possible",
+        "B": "moderate inflation is never normal",
+        "C": "inflation is a rise in prices that can harm the economy, and fighting it with higher interest rates has risks",
+        "D": "inflation is always beneficial to businesses",
+        "E": "central banks cannot affect inflation"
+      },
+      "correta": "C",
+      "explicacao": "O texto define inflação, mostra seus danos, explica a resposta dos bancos centrais e ressalta o custo dessa estratégia."
+    },
+    {
+      "area": "Ciências Ambientais",
+      "texto": "Cities are often several degrees warmer than the countryside around them. Concrete, asphalt and dark roofs absorb heat during the day and release it slowly at night, while the lack of vegetation reduces natural cooling. This phenomenon is known as the urban heat island effect, and it becomes more dangerous during heat waves.\nUrban planners have identified practical responses. Trees provide shade and release water vapor, which cools the air around them. Light-colored roofs reflect more sunlight than dark ones, and parks can create cooler pockets within neighborhoods. Because the benefits of these measures are unevenly distributed, researchers urge cities to prioritize areas where residents have the fewest trees and the least access to air conditioning.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "trees increase the temperature of cities",
+        "B": "countryside areas are hotter than cities",
+        "C": "urban heat islands are not a real problem",
+        "D": "cities tend to be hotter than surrounding areas, but practical measures can reduce the problem",
+        "E": "air conditioning is the only solution for hot cities"
+      },
+      "correta": "D",
+      "explicacao": "O 1º parágrafo apresenta o problema; o 2º, as soluções e a necessidade de priorizar as áreas mais vulneráveis."
+    },
+    {
+      "area": "Biológicas",
+      "texto": "Antibiotics transformed medicine in the twentieth century, turning once-deadly infections into treatable conditions. Today, however, many bacteria have developed resistance, meaning that drugs that once killed them no longer work. Resistance arises through natural selection: when an antibiotic is used, most bacteria die, but a few with protective mutations survive and multiply.\nThe more often antibiotics are used, the more opportunities such bacteria have to spread. For this reason, doctors urge patients not to demand antibiotics for viral illnesses like colds, against which these drugs are useless, and to complete the full course when a prescription is given. Without careful use, experts warn, common infections could once again become difficult to treat.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "resistance is a problem only for doctors",
+        "B": "overuse of antibiotics leads to resistant bacteria, so these drugs must be used carefully",
+        "C": "antibiotics are useful for all illnesses",
+        "D": "bacteria are always killed by antibiotics",
+        "E": "antibiotics were invented to treat colds"
+      },
+      "correta": "B",
+      "explicacao": "O texto explica como surge a resistência, por que o uso frequente agrava o problema e como evitar isso."
+    },
+    {
+      "area": "Humanas / História",
+      "texto": "Before the mid-fifteenth century, books in Europe were copied by hand, a slow and costly process that kept them out of reach of most people. The introduction of movable-type printing in Europe, usually credited to Johannes Gutenberg around 1450, changed this situation. Books could now be produced faster and in larger numbers, and their prices gradually fell.\nAs a result, ideas circulated more widely than ever before. Scholars could compare identical copies of a text, and ordinary readers gained access to material that had once been limited to monasteries and universities. Historians still debate how far printing alone caused the social changes of the period, but few doubt that it made them easier to spread.",
+      "enunciado": "The main idea of the text is that",
+      "alternativas": {
+        "A": "hand-copied books were better than printed ones",
+        "B": "printing made books cheaper and more available, helping ideas to spread",
+        "C": "printing had no effect on society",
+        "D": "Gutenberg wrote most of the books printed in Europe",
+        "E": "books were more expensive after printing was invented"
+      },
+      "correta": "B",
+      "explicacao": "O texto mostra a mudança de livros copiados à mão (caros, raros) para livros impressos (mais baratos, em maior número) e o efeito disso na circulação de ideias."
+    }
+  ]
 };
 
 /* ══════════════════════════════════════════════════════════════════
@@ -443,26 +1414,81 @@ let state = { simulado: null, current: 0, respostas: {}, activeText: 1, praticaC
 function $(id) { return document.getElementById(id); }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); }
 
-function studentKey() { return localStorage.getItem('teap_name') || ''; }
+// Cole aqui o "ID do cliente" do Google (veja LOGIN_GOOGLE.md). Se ficar vazio, o site usa login só com nome.
+const GOOGLE_CLIENT_ID = '';
+const LOGIN_ENDPOINT = '/api/index?route=teap-login';
+
+function studentName() { return localStorage.getItem('teap_name') || ''; }
+function studentEmail() { return localStorage.getItem('teap_email') || ''; }
+function studentKey() { return studentEmail() || studentName(); }
 function resultKey(simuladoId) { return `teap_result_${studentKey()}_${simuladoId}`; }
 
+// Fallback (sem Google configurado)
 function doLogin() {
   const name = $('input-name').value.trim();
   if (!name) { alert('Digite seu nome.'); return; }
   localStorage.setItem('teap_name', name);
+  localStorage.removeItem('teap_email');
   enterMenu();
 }
+
+function decodeJwt(t) {
+  try {
+    const b = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  } catch { return {}; }
+}
+
+function onGoogleCredential(resp) {
+  const msg = $('login-msg');
+  msg.style.color = '#888'; msg.textContent = 'Entrando...';
+  fetch(LOGIN_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ credential: resp.credential }),
+  })
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => finishGoogleLogin(d.nome, d.email))
+    .catch(() => {
+      // Servidor indisponível: deixa o aluno entrar com os dados do próprio token
+      const p = decodeJwt(resp.credential);
+      if (p.email) finishGoogleLogin(p.name || p.email, p.email);
+      else { msg.style.color = '#c0392b'; msg.textContent = 'Não foi possível entrar. Tente de novo.'; }
+    });
+}
+function finishGoogleLogin(nome, email) {
+  localStorage.setItem('teap_name', nome);
+  localStorage.setItem('teap_email', String(email).toLowerCase());
+  $('login-msg').textContent = '';
+  enterMenu();
+}
+
+function initLogin() {
+  if (!GOOGLE_CLIENT_ID) {
+    $('login-google').style.display = 'none';
+    $('login-name').style.display = 'block';
+    return;
+  }
+  if (!window.google || !google.accounts) { setTimeout(initLogin, 200); return; }
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
+  google.accounts.id.renderButton($('g-btn'), { theme: 'outline', size: 'large', text: 'signin_with', shape: 'pill', locale: 'pt-BR' });
+}
+
 function doLogout() {
+  localStorage.removeItem('teap_name');
+  localStorage.removeItem('teap_email');
+  try { if (window.google && google.accounts) google.accounts.id.disableAutoSelect(); } catch {}
   show('screen-login');
-  $('input-name').value = '';
+  if ($('input-name')) $('input-name').value = '';
+  initLogin();
 }
 function enterMenu() {
-  $('greet-name').textContent = studentKey();
+  $('greet-name').textContent = studentName();
   renderSimuladosList();
   renderPraticaList();
   show('screen-menu');
 }
-window.addEventListener('load', () => { if (studentKey()) enterMenu(); });
+window.addEventListener('load', () => { if (studentKey()) enterMenu(); else initLogin(); });
 
 function showTab(tab) {
   $('tab-sim').classList.toggle('active', tab === 'sim');
@@ -619,7 +1645,7 @@ function enviarParaNotion(simuladoTitulo, nota, acertos, total, categoriasErrada
   fetch(NOTION_ENDPOINT, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ aluno: studentKey(), simulado: simuladoTitulo, nota, acertos, total, categoriasErradas }),
+    body: JSON.stringify({ aluno: studentName(), email: studentEmail(), simulado: simuladoTitulo, nota, acertos, total, categoriasErradas }),
   })
     .then(r => r.ok ? Promise.resolve() : Promise.reject())
     .then(() => { if (statusEl) statusEl.textContent = '✓ Enviado para o Notion'; })

@@ -24,6 +24,9 @@ Site separado, só pra isso: um `index.html` (a prova) + uma função na Vercel
 Pronto — a Vercel te dá uma URL nova (tipo `teap-english-with-denise.vercel.app`).
 É esse link que você compartilha com os alunos a partir de agora.
 
+## 2b. Login com Google (opcional, recomendado)
+Siga o `LOGIN_GOOGLE.md`. Sem isso o site funciona com login só por nome.
+
 ## 3. Testar
 Abre o link, faz login com um nome de teste, responde o Simulado 1, finaliza,
 e confere se aparece "✓ Enviado para o Notion" — e se a linha aparece na base
