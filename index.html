@@ -88,6 +88,11 @@
 
   /* PRACTICE */
   .prat-card { background:#fff; border:0.5px solid var(--border); border-radius:14px; padding:18px; }
+  .area-chip { border:1px solid var(--border); background:#fff; color:#555; border-radius:20px; padding:6px 12px; font-size:12px; font-family:'DM Sans',sans-serif; cursor:pointer; }
+  .area-chip.active { background:var(--black); color:#fff; border-color:var(--black); }
+  .area-chip.empty { opacity:.4; cursor:default; }
+  .prat-timer { font-size:12px; font-weight:600; float:right; color:var(--black); }
+  .prat-timer.late { color:var(--red); }
   .prat-progress { font-size:11px; color:#aaa; margin-bottom:10px; }
   .prat-feedback { margin-top:14px; padding:12px 14px; border-radius:10px; }
   .prat-feedback.ok { background:var(--greenbg); }
@@ -184,6 +189,14 @@
   <div class="wrap">
     <button class="back-link" onclick="backToMenu()">← Painel TEAP</button>
     <h2 id="prat-title" style="font-size:22px; margin-bottom:14px;"></h2>
+    <div id="prat-controls" style="margin-bottom:14px;">
+      <div style="font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; color:#888; margin-bottom:6px;">Área do texto</div>
+      <div id="prat-areas" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;"></div>
+      <label style="display:inline-flex; align-items:center; gap:8px; font-size:12.5px; cursor:pointer;">
+        <input type="checkbox" id="prat-timer-toggle" onchange="togglePratTimer(this.checked)">
+        ⏱ Cronometrar 3 minutos por questão
+      </label>
+    </div>
     <div id="prat-body"></div>
   </div>
 </div>
@@ -1409,7 +1422,7 @@ const PRATICA = {
    MOTOR — não precisa editar daqui pra baixo
    ══════════════════════════════════════════════════════════════════ */
 
-let state = { simulado: null, current: 0, respostas: {}, activeText: 1, praticaCategoria: null, praticaIndex: 0, timerInterval: null, timerEnd: null };
+let state = { simulado: null, current: 0, respostas: {}, activeText: 1, praticaCategoria: null, praticaIndex: 0, praticaArea: 'Todas', pratTimerOn: false, pratTimerInterval: null, timerInterval: null, timerEnd: null };
 
 function $(id) { return document.getElementById(id); }
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.remove('active')); $(id).classList.add('active'); }
@@ -1683,21 +1696,80 @@ function renderResult(acertos, total, nota, gabarito, categoriasErradas) {
 }
 
 /* ── PRÁTICA (execução) ── */
+const PRAT_SECONDS = 180; // 3 minutos por questão (opcional)
+const AREA_GRUPOS = ['Agrárias', 'Biológicas / Saúde', 'Exatas / Tecnológicas', 'Humanas / Sociais'];
+
+// Agrupa a área de cada texto nas 4 áreas da prova
+function areaGrupo(area) {
+  if (!area) return null;
+  const a = area.toLowerCase();
+  if (a.includes('agrár')) return 'Agrárias';
+  if (a.includes('ambient')) return 'Agrárias';          // Ciências Ambientais: ajuste aqui se preferir outro grupo
+  if (a.includes('saúde') || a.includes('biológ')) return 'Biológicas / Saúde';
+  if (a.includes('exatas') || a.includes('tecnolog')) return 'Exatas / Tecnológicas';
+  return 'Humanas / Sociais';                              // Humanas, Sociais Aplicadas, Linguagens...
+}
+function praticaQuestoes() {
+  const todas = PRATICA[state.praticaCategoria] || [];
+  if (state.praticaArea === 'Todas') return todas;
+  return todas.filter(q => areaGrupo(q.area) === state.praticaArea);
+}
 function startPratica(categoria) {
   state.praticaCategoria = categoria;
   state.praticaIndex = 0;
+  state.praticaArea = 'Todas';
+  try { state.pratTimerOn = localStorage.getItem('teap_prat_timer') === '1'; } catch { state.pratTimerOn = false; }
+  $('prat-timer-toggle').checked = state.pratTimerOn;
   $('prat-title').textContent = 'Praticar: ' + categoria;
+  renderAreaChips();
   renderPratica();
   show('screen-practice');
 }
+function renderAreaChips() {
+  const todas = PRATICA[state.praticaCategoria] || [];
+  const el = $('prat-areas');
+  el.innerHTML = '';
+  ['Todas', ...AREA_GRUPOS].forEach(nome => {
+    const n = nome === 'Todas' ? todas.length : todas.filter(q => areaGrupo(q.area) === nome).length;
+    const b = document.createElement('button');
+    b.className = 'area-chip' + (state.praticaArea === nome ? ' active' : '') + (n === 0 ? ' empty' : '');
+    b.textContent = `${nome} (${n})`;
+    if (n > 0) b.onclick = () => { state.praticaArea = nome; state.praticaIndex = 0; renderAreaChips(); renderPratica(); };
+    el.appendChild(b);
+  });
+}
+function togglePratTimer(on) {
+  state.pratTimerOn = on;
+  try { localStorage.setItem('teap_prat_timer', on ? '1' : '0'); } catch {}
+  renderPratica();
+}
+function stopPratTimer() {
+  if (state.pratTimerInterval) clearInterval(state.pratTimerInterval);
+  state.pratTimerInterval = null;
+}
+function startPratTimer() {
+  stopPratTimer();
+  const el = $('prat-timer');
+  if (!el || !state.pratTimerOn) return;
+  const end = Date.now() + PRAT_SECONDS * 1000;
+  const tick = () => {
+    const left = Math.max(0, Math.round((end - Date.now()) / 1000));
+    el.textContent = `⏱ ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}`;
+    el.classList.toggle('late', left <= 30);
+    if (left <= 0) { el.textContent = '⏱ Tempo!'; stopPratTimer(); }
+  };
+  tick();
+  state.pratTimerInterval = setInterval(tick, 1000);
+}
 function renderPratica() {
-  const questoes = PRATICA[state.praticaCategoria];
+  stopPratTimer();
+  const questoes = praticaQuestoes();
   const body = $('prat-body');
   if (state.praticaIndex >= questoes.length) {
     body.innerHTML = `
       <div class="prat-card" style="text-align:center;">
         <div style="font-size:32px; color:var(--green); margin-bottom:8px;">✓</div>
-        <p style="margin-bottom:16px;">Você praticou todas as ${questoes.length} questões desta categoria.</p>
+        <p style="margin-bottom:16px;">Você praticou todas as ${questoes.length} questões${state.praticaArea !== 'Todas' ? ' da área ' + state.praticaArea : ' desta categoria'}.</p>
         <button class="btn-back-panel" style="margin:0 auto;" onclick="backToMenu()">Voltar ao painel</button>
       </div>`;
     return;
@@ -1705,7 +1777,7 @@ function renderPratica() {
   const q = questoes[state.praticaIndex];
   body.innerHTML = `
     <div class="prat-card">
-      <div class="prat-progress">Questão ${state.praticaIndex + 1} de ${questoes.length}${q.area ? ` · Área: ${q.area}` : ''}</div>
+      <div class="prat-progress">${state.pratTimerOn ? '<span class="prat-timer" id="prat-timer"></span>' : ''}Questão ${state.praticaIndex + 1} de ${questoes.length}${q.area ? ` · Área: ${q.area}` : ''}</div>
       ${q.texto ? `<div style="background:var(--cream); border-radius:10px; padding:12px 14px; font-size:12.5px; line-height:1.6; color:#555; margin-bottom:12px;">${q.texto}</div>` : ''}
       <div class="q-body" style="margin-bottom:14px;">${q.enunciado}</div>
       <div class="alt-list" id="prat-alts"></div>
@@ -1730,12 +1802,14 @@ function renderPratica() {
     dot.onclick = () => jumpPratica(i);
     dotsEl.appendChild(dot);
   });
+  startPratTimer();
 }
 function jumpPratica(i) {
   state.praticaIndex = i;
   renderPratica();
 }
 function answerPratica(letra, q) {
+  stopPratTimer();
   document.querySelectorAll('#prat-alts .alt-btn').forEach(b => b.onclick = null);
   document.querySelectorAll('#prat-alts .alt-btn').forEach(b => {
     const l = b.querySelector('.alt-letter').textContent;
@@ -1747,7 +1821,7 @@ function answerPratica(letra, q) {
       <div class="prat-feedback-title">${ok ? '✓ Certa!' : '✗ A certa era ' + q.correta}</div>
       ${q.explicacao ? '<p>' + q.explicacao + '</p>' : ''}
       <button class="btn-finish" style="background:var(--black); color:#fff; border:none; border-radius:8px; padding:9px 16px; font-size:12.5px; font-weight:600;" onclick="nextPratica()">
-        ${state.praticaIndex + 1 < PRATICA[state.praticaCategoria].length ? 'Próxima questão →' : 'Concluir →'}
+        ${state.praticaIndex + 1 < praticaQuestoes().length ? 'Próxima questão →' : 'Concluir →'}
       </button>
     </div>`;
 }
@@ -1794,7 +1868,7 @@ function renderDadosList() {
   });
 }
 
-function backToMenu() { renderSimuladosList(); renderPraticaList(); show('screen-menu'); }
+function backToMenu() { stopPratTimer(); renderSimuladosList(); renderPraticaList(); show('screen-menu'); }
 </script>
 </body>
 </html>
