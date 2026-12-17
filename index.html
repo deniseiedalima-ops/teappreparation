@@ -93,6 +93,30 @@
   .area-chip.empty { opacity:.4; cursor:default; }
   .prat-timer { font-size:12px; font-weight:600; float:right; color:var(--black); }
   .prat-timer.late { color:var(--red); }
+  .tabs button { padding:10px 6px; font-size:12px; }
+  .g-table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:12.5px; }
+  .g-table th { text-align:left; background:var(--cream); padding:7px 10px; font-size:11px; text-transform:uppercase; letter-spacing:.3px; color:#777; border:0.5px solid var(--border); }
+  .g-table td { padding:7px 10px; border:0.5px solid var(--border); vertical-align:top; }
+  .g-sec { background:#fff; border:0.5px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:12px; font-size:13.5px; line-height:1.65; }
+  .g-sec h3 { font-family:'DM Serif Display',serif; font-weight:400; font-size:17px; margin:0 0 8px; }
+  .g-sec p { margin:6px 0; } .g-sec ul { margin:6px 0; padding-left:20px; } .g-sec li { margin:4px 0; }
+  .g-ex { background:var(--cream); border-radius:9px; padding:9px 12px; margin:8px 0; font-size:13px; line-height:1.6; }
+  .g-tip { background:var(--greenbg); color:var(--green); border-radius:9px; padding:9px 12px; margin:10px 0 2px; font-size:12.5px; }
+  .g-no { background:var(--redbg); color:var(--red); border-radius:9px; padding:9px 12px; margin:10px 0 2px; font-size:12.5px; }
+  .g-nav { display:flex; justify-content:space-between; gap:10px; margin-top:6px; }
+  .g-nav button { background:#fff; border:0.5px solid var(--border); border-radius:10px; padding:10px 14px; font-size:12.5px; font-weight:600; cursor:pointer; }
+  .area-opt { display:block; width:100%; text-align:left; background:#fff; border:0.5px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:10px; cursor:pointer; font-family:'DM Sans',sans-serif; }
+  .area-opt strong { display:block; font-size:14px; margin-bottom:2px; } .area-opt span { font-size:12px; color:#888; }
+  .area-opt:hover { border-color:var(--orange); }
+  .vocab-card { background:#fff; border:0.5px solid var(--border); border-radius:16px; padding:22px 24px; margin-bottom:12px; }
+  .vocab-label { font-size:10.5px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; color:var(--orange); margin-bottom:6px; }
+  .vocab-word { font-family:'DM Serif Display',serif; font-size:34px; line-height:1.1; margin:0 0 2px; }
+  .vocab-meta { font-size:12px; color:#999; margin-bottom:14px; }
+  .vocab-pt { font-size:17px; font-weight:600; margin-bottom:14px; }
+  .vocab-box { background:var(--cream); border-radius:10px; padding:11px 14px; font-size:13px; line-height:1.6; margin-bottom:10px; }
+  .vocab-box b.l { display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:.4px; color:#888; margin-bottom:3px; }
+  .vocab-prev { display:flex; justify-content:space-between; gap:10px; padding:9px 0; border-top:0.5px solid var(--border); font-size:13px; }
+  .vocab-prev span:last-child { color:#777; text-align:right; }
   .prat-progress { font-size:11px; color:#aaa; margin-bottom:10px; }
   .prat-feedback { margin-top:14px; padding:12px 14px; border-radius:10px; }
   .prat-feedback.ok { background:var(--greenbg); }
@@ -133,11 +157,35 @@
     <div class="tabs">
       <button id="tab-sim" class="active" onclick="showTab('sim')">Simulados</button>
       <button id="tab-prat" onclick="showTab('prat')">Praticar por tópico</button>
+      <button id="tab-vocab" onclick="showTab('vocab')">Vocabulary</button>
+      <button id="tab-gram" onclick="showTab('gram')">Grammar</button>
       <button id="tab-dados" onclick="showTab('dados')">Dados</button>
     </div>
     <div id="list-sim"></div>
     <div id="list-prat" style="display:none;"></div>
+    <div id="list-vocab" style="display:none;"></div>
+    <div id="list-gram" style="display:none;"></div>
     <div id="list-dados" style="display:none;"></div>
+  </div>
+</div>
+
+<!-- ═══════════ ÁREA (escolha inicial) ═══════════ -->
+<div id="screen-area" class="screen">
+  <div class="wrap" style="max-width:480px;">
+    <h2 style="font-size:24px; margin:12vh 0 6px;">Qual é a sua área?</h2>
+    <p style="font-size:13px; color:#888; margin:0 0 20px;">Vamos escolher as palavras do dia de acordo com ela. Você pode trocar depois, na aba Vocabulary.</p>
+    <div id="area-options"></div>
+  </div>
+</div>
+
+<!-- ═══════════ GRAMMAR (tópico) ═══════════ -->
+<div id="screen-grammar" class="screen">
+  <div class="wrap">
+    <button class="back-link" onclick="backToGrammar()">← Grammar</button>
+    <h2 id="gram-title" style="font-size:24px; margin-bottom:4px;"></h2>
+    <p id="gram-resumo" style="font-size:13px; color:#888; margin:0 0 16px;"></p>
+    <div id="gram-body"></div>
+    <div class="g-nav"><button id="gram-prev" onclick="gotoGrammar(-1)"></button><button id="gram-next" onclick="gotoGrammar(1)"></button></div>
   </div>
 </div>
 
@@ -1418,6 +1466,428 @@ const PRATICA = {
   ]
 };
 
+/* ══ VOCABULARY: banco de palavras por área (25 por área) ══ */
+// [palavra, classe, tradução, aplicabilidade na área, exemplo EN, exemplo PT]
+const VOCAB = {
+"Agrárias": [
+["yield","noun","produtividade; rendimento (de uma cultura)","Aparece em textos de manejo, adubação e melhoramento: mede quanto se colhe por área. Em pesquisa, é a variável de resposta mais comum.","Fertilizer use increased the yield of maize by 20%.","O uso de fertilizante aumentou em 20% a produtividade do milho."],
+["crop","noun","cultura agrícola; lavoura","Termo básico do campo: cash crop (cultura comercial), crop failure (quebra de safra), crop rotation (rotação de culturas).","Drought can destroy an entire crop in a few weeks.","A seca pode destruir toda uma lavoura em poucas semanas."],
+["harvest","noun / verb","colheita; colher","Marca a etapa final do ciclo produtivo. Costuma aparecer junto de season, yield e post-harvest losses (perdas pós-colheita).","Farmers harvest wheat in late summer.","Os agricultores colhem o trigo no fim do verão."],
+["soil","noun","solo","Palavra-chave em textos de fertilidade, erosão e carbono do solo (soil carbon storage). Não confunda com 'soil' como verbo (sujar).","Healthy soil stores more carbon and water.","Um solo saudável armazena mais carbono e água."],
+["irrigation","noun","irrigação","Cognato fácil. Aparece em textos sobre escassez hídrica e eficiência no uso da água (drip irrigation = gotejamento).","Drip irrigation reduces water waste.","A irrigação por gotejamento reduz o desperdício de água."],
+["fertilizer","noun","fertilizante; adubo","Vem com nitrogen, phosphorus e potassium. No inglês britânico escreve-se fertiliser, mas o sentido é o mesmo.","Excess fertilizer can pollute nearby rivers.","O excesso de fertilizante pode poluir rios próximos."],
+["pest","noun","praga (organismo que prejudica a produção)","Atenção: pest NÃO é 'peste'. Em textos de proteção de plantas: pest control (controle de pragas), pest outbreak (surto).","Integrated pest management reduces the need for pesticides.","O manejo integrado de pragas reduz a necessidade de agrotóxicos."],
+["livestock","noun","rebanho; animais de criação","Não leva -s no plural. Aparece em pecuária, bem-estar animal e emissões de metano.","Livestock farming produces a large share of methane emissions.","A pecuária produz uma grande parte das emissões de metano."],
+["drought","noun","seca","Pronuncia-se /draʊt/. Muito comum em textos de mudanças climáticas e segurança alimentar.","Prolonged drought has reduced soybean production.","A seca prolongada reduziu a produção de soja."],
+["sustainable","adjective","sustentável","Muito frequente em textos acadêmicos: sustainable agriculture, sustainable use, sustainable development.","Sustainable practices help farmers protect the soil.","Práticas sustentáveis ajudam os agricultores a proteger o solo."],
+["canopy","noun","dossel (copa das árvores)","Termo essencial em ciência florestal e ecologia: canopy cover (cobertura do dossel), closed canopy (dossel fechado).","The dense canopy blocks most of the sunlight.","O dossel denso bloqueia a maior parte da luz solar."],
+["timber","noun","madeira (para construção e indústria)","Timber é a madeira como matéria-prima; já 'wood' é o material em geral. Aparece em manejo florestal: timber production, timber harvest.","Sustainable forestry balances timber production and conservation.","O manejo florestal sustentável equilibra a produção de madeira e a conservação."],
+["watershed","noun","bacia hidrográfica","Em textos ambientais: watershed management (gestão de bacias). Também pode ser figurado, 'um divisor de águas' (momento decisivo).","Forest cover protects the quality of the watershed.","A cobertura florestal protege a qualidade da bacia hidrográfica."],
+["land use","noun","uso da terra","Muito comum em estudos de paisagem: land-use change (mudança de uso da terra) é uma das principais causas de emissões.","Changes in land use affect biodiversity.","Mudanças no uso da terra afetam a biodiversidade."],
+["sampling","noun","amostragem","Descreve o método de coleta de dados no campo: sampling plots (parcelas de amostragem), random sampling (amostragem aleatória).","Soil sampling was carried out at three depths.","A amostragem de solo foi feita em três profundidades."],
+["seedling","noun","muda; plântula","Aparece em reflorestamento e viveiros: seedling survival (sobrevivência das mudas).","Seedling survival was higher in shaded areas.","A sobrevivência das mudas foi maior em áreas sombreadas."],
+["runoff","noun","escoamento superficial","Água da chuva que escorre pela superfície e leva solo, adubos e agrotóxicos para os rios.","Runoff carries fertilizers from fields into streams.","O escoamento carrega fertilizantes das lavouras para os riachos."],
+["weed","noun","erva daninha","Planta indesejada na lavoura. Aparece em manejo de plantas daninhas: weed control, herbicide-resistant weeds.","Weeds compete with crops for water and nutrients.","As ervas daninhas competem com as culturas por água e nutrientes."],
+["fallow","adjective / noun","em pousio; pousio","Terra deixada sem cultivo por um tempo para recuperar a fertilidade: fallow land, fallow period.","Farmers left the field fallow for one season.","Os agricultores deixaram o campo em pousio por uma safra."],
+["grazing","noun","pastejo","Em pecuária e manejo de pastagens: overgrazing (superpastejo) degrada o solo.","Overgrazing leads to soil degradation.","O superpastejo leva à degradação do solo."],
+["tillage","noun","preparo do solo (aração, gradagem)","Aparece em plantio direto: no-till (sem revolvimento) × conventional tillage (preparo convencional).","No-till farming reduces soil erosion.","O plantio direto reduz a erosão do solo."],
+["deforestation","noun","desmatamento","Cognato fácil, muito frequente em textos ambientais e de uso da terra.","Deforestation is a major source of carbon emissions.","O desmatamento é uma das principais fontes de emissões de carbono."],
+["crop rotation","noun","rotação de culturas","Prática de alternar culturas na mesma área para controlar pragas e melhorar o solo.","Crop rotation improves soil fertility and breaks pest cycles.","A rotação de culturas melhora a fertilidade do solo e quebra o ciclo das pragas."],
+["pesticide","noun","agrotóxico; pesticida","No Brasil se diz 'agrotóxico', mas em inglês o termo neutro é pesticide (inclui herbicide, insecticide, fungicide).","Some pesticides harm pollinators.","Alguns agrotóxicos prejudicam os polinizadores."],
+["nutrient","noun","nutriente","Solo e planta: nutrient cycling (ciclagem de nutrientes), nutrient uptake (absorção de nutrientes).","Plants absorb nutrients through their roots.","As plantas absorvem nutrientes pelas raízes."]
+],
+"Biológicas / Saúde": [
+["symptom","noun","sintoma","Descreve o que o paciente relata. Em artigos: symptom onset (início dos sintomas), mild/severe symptoms.","The main symptom was a persistent cough.","O principal sintoma era uma tosse persistente."],
+["diagnosis","noun","diagnóstico","Plural: diagnoses. Aparece em early diagnosis (diagnóstico precoce) e differential diagnosis.","Early diagnosis improves the chances of recovery.","O diagnóstico precoce aumenta as chances de recuperação."],
+["treatment","noun","tratamento","Muito comum em estudos clínicos: treatment group (grupo tratado) × control group (grupo controle).","The treatment reduced pain in most patients.","O tratamento reduziu a dor na maioria dos pacientes."],
+["outcome","noun","desfecho; resultado clínico","Em pesquisa clínica é o resultado medido: primary outcome (desfecho primário). Cuidado: não é só 'saída'.","The primary outcome was survival after five years.","O desfecho primário foi a sobrevida após cinco anos."],
+["risk factor","noun","fator de risco","Característica que aumenta a chance de uma doença: smoking is a major risk factor for lung cancer.","Obesity is a risk factor for type 2 diabetes.","A obesidade é um fator de risco para o diabetes tipo 2."],
+["clinical trial","noun","ensaio clínico","Estudo com pacientes para testar um tratamento. Aparece com randomized (randomizado) e double-blind (duplo-cego).","The clinical trial included 300 volunteers.","O ensaio clínico incluiu 300 voluntários."],
+["placebo","noun","placebo","Substância sem efeito ativo usada como comparação: placebo group, placebo effect.","Half of the participants received a placebo.","Metade dos participantes recebeu um placebo."],
+["chronic","adjective","crônico","Doença de longa duração; oposto de acute. Chronic disease, chronic pain.","Chronic diseases are a leading cause of death worldwide.","As doenças crônicas são uma das principais causas de morte no mundo."],
+["acute","adjective","agudo","Início rápido e curso curto (oposto de chronic): acute infection, acute pain. Também pode significar 'grave' em sentido geral.","Patients with acute symptoms need immediate care.","Pacientes com sintomas agudos precisam de atendimento imediato."],
+["dose","noun","dose","Quantidade de medicamento: dose-response (relação dose-resposta), a single dose, a lethal dose.","A higher dose increased the side effects.","Uma dose maior aumentou os efeitos colaterais."],
+["side effect","noun","efeito colateral","Efeito indesejado de um tratamento. Em bulas e estudos: common side effects.","The most common side effect was nausea.","O efeito colateral mais comum foi náusea."],
+["screening","noun","rastreamento (triagem)","Teste feito em pessoas sem sintomas para detectar doenças cedo: cancer screening. Cuidado: não é 'exibição'.","Regular screening can detect the disease early.","O rastreamento regular pode detectar a doença cedo."],
+["prevalence","noun","prevalência","Proporção de pessoas com uma doença em um período. Não confundir com incidence (casos novos).","The prevalence of diabetes has increased in recent decades.","A prevalência do diabetes aumentou nas últimas décadas."],
+["onset","noun","início (de uma doença ou sintoma)","Primeiro aparecimento: early onset, onset of symptoms.","The onset of the disease is usually gradual.","O início da doença costuma ser gradual."],
+["immune system","noun","sistema imunológico","Defesa do corpo; adjetivo: immune response (resposta imune), immunity (imunidade).","Sleep helps strengthen the immune system.","O sono ajuda a fortalecer o sistema imunológico."],
+["inflammation","noun","inflamação","Resposta do organismo a lesão ou infecção: chronic inflammation, anti-inflammatory (anti-inflamatório).","Chronic inflammation is linked to several diseases.","A inflamação crônica está ligada a várias doenças."],
+["cohort","noun","coorte","Grupo de pessoas acompanhado ao longo do tempo: cohort study (estudo de coorte).","The cohort was followed for ten years.","A coorte foi acompanhada por dez anos."],
+["mortality","noun","mortalidade","Taxa de mortes: mortality rate, infant mortality (mortalidade infantil). Não confundir com 'morbidity' (adoecimento).","Child mortality has fallen sharply since 1990.","A mortalidade infantil caiu bastante desde 1990."],
+["relapse","noun / verb","recaída; ter uma recaída","Volta dos sintomas depois de melhora: relapse rate (taxa de recaída).","The risk of relapse was lower in the treated group.","O risco de recaída foi menor no grupo tratado."],
+["adherence","noun","adesão (ao tratamento)","Quanto o paciente segue a prescrição: treatment adherence. Em outros contextos, 'adherence' também é 'aderência'.","Poor adherence reduces the effectiveness of the treatment.","A baixa adesão reduz a eficácia do tratamento."],
+["lifespan","noun","expectativa/duração da vida","Período de vida de um indivíduo ou espécie: lifespan, life expectancy (expectativa de vida).","Regular exercise may extend the human lifespan.","O exercício regular pode aumentar o tempo de vida humano."],
+["caregiver","noun","cuidador(a)","Quem cuida de pessoa doente ou dependente: family caregiver. Aparece em textos de saúde pública e envelhecimento.","Caregivers often experience high levels of stress.","Os cuidadores frequentemente têm altos níveis de estresse."],
+["disorder","noun","transtorno; distúrbio","Termo médico para alteração de função: sleep disorder, anxiety disorder. Cuidado: não é só 'desordem'.","Sleep disorders affect many older adults.","Os distúrbios do sono afetam muitos adultos mais velhos."],
+["wellbeing","noun","bem-estar","Muito comum em saúde pública e psicologia: mental wellbeing, physical wellbeing.","Physical activity improves mental wellbeing.","A atividade física melhora o bem-estar mental."],
+["to cope with","verb","lidar com; enfrentar","Em saúde: como pacientes e famílias enfrentam uma doença ou o estresse (coping strategies).","Patients learn to cope with chronic pain.","Os pacientes aprendem a lidar com a dor crônica."]
+],
+"Exatas / Tecnológicas": [
+["algorithm","noun","algoritmo","Sequência de passos para resolver um problema; central em computação e dados: search algorithm, machine-learning algorithm.","The algorithm sorts the data in a few seconds.","O algoritmo ordena os dados em poucos segundos."],
+["dataset","noun","conjunto de dados","Coleção de dados usada em análise: a large dataset. Em inglês 'data' costuma ser tratado como incontável.","The dataset contains information from 10,000 users.","O conjunto de dados contém informações de 10.000 usuários."],
+["network","noun","rede","Rede de computadores, de sensores ou de pessoas: neural network (rede neural), network security.","The network connects hundreds of sensors.","A rede conecta centenas de sensores."],
+["device","noun","dispositivo","Equipamento eletrônico: mobile device, wearable device. Cuidado: não é 'devise'.","Each device sends data to a central server.","Cada dispositivo envia dados a um servidor central."],
+["sensor","noun","sensor","Cognato fácil; aparece em IoT, engenharia e monitoramento ambiental.","The sensor measures temperature every minute.","O sensor mede a temperatura a cada minuto."],
+["efficiency","noun","eficiência","Muito comum em engenharia: energy efficiency. Adjetivo: efficient; advérbio: efficiently.","The new design improves energy efficiency.","O novo projeto melhora a eficiência energética."],
+["to scale","verb","escalar; ampliar a escala","Em tecnologia, aumentar a capacidade: a system that scales (um sistema que escala). Também 'scale' é substantivo (escala).","The system can scale to millions of users.","O sistema consegue escalar para milhões de usuários."],
+["parameter","noun","parâmetro","Valor que define o comportamento de um modelo ou sistema.","The researchers adjusted several parameters of the model.","Os pesquisadores ajustaram vários parâmetros do modelo."],
+["variable","noun / adjective","variável; variável (adj.)","Em estatística e programação: independent/dependent variable. Como adjetivo, 'variable' = que varia.","Temperature was the main variable in the experiment.","A temperatura foi a principal variável do experimento."],
+["model","noun","modelo","Representação matemática ou computacional de um sistema: statistical model, climate model.","The model predicts how the structure responds to wind.","O modelo prevê como a estrutura reage ao vento."],
+["simulation","noun","simulação","Teste em computador de um sistema real: run a simulation.","The simulation shows how heat spreads through the material.","A simulação mostra como o calor se espalha pelo material."],
+["threshold","noun","limiar; limite","Valor a partir do qual algo muda: detection threshold, exceed the threshold.","The alarm sounds when pressure exceeds a threshold.","O alarme soa quando a pressão ultrapassa um limiar."],
+["framework","noun","estrutura; arcabouço","Em computação, conjunto de ferramentas para desenvolver programas; em pesquisa, quadro conceitual.","The framework simplifies the development of web applications.","O framework simplifica o desenvolvimento de aplicações web."],
+["interface","noun","interface","Ponto de interação entre usuário e sistema, ou entre sistemas: user interface (UI).","A simple interface makes the system easier to use.","Uma interface simples torna o sistema mais fácil de usar."],
+["encryption","noun","criptografia","Proteção de dados por código: end-to-end encryption. Verbo: to encrypt.","Encryption protects personal data during transfer.","A criptografia protege os dados pessoais durante a transferência."],
+["storage","noun","armazenamento","Em computação e energia: data storage, battery storage.","Cloud storage allows users to access files anywhere.","O armazenamento em nuvem permite acessar arquivos de qualquer lugar."],
+["input","noun / verb","entrada (de dados); inserir","Oposto de output. Em sistemas: o que entra (dados, energia).","The program takes user input and returns a result.","O programa recebe a entrada do usuário e devolve um resultado."],
+["output","noun","saída; produção","O que o sistema produz: data output, power output (potência de saída).","The solar panel's output depends on sunlight.","A produção do painel solar depende da luz do sol."],
+["accuracy","noun","acurácia; precisão (exatidão)","Quão correto é um resultado ou modelo: high accuracy. Não confundir com precision (repetibilidade).","The model reached an accuracy of 95%.","O modelo atingiu uma acurácia de 95%."],
+["prototype","noun","protótipo","Primeira versão de teste de um produto: build a prototype.","The team built a prototype before mass production.","A equipe construiu um protótipo antes da produção em massa."],
+["renewable","adjective","renovável","Fontes que se regeneram: renewable energy (solar, wind). Oposto: fossil fuels.","Renewable energy now supplies a growing share of electricity.","A energia renovável agora fornece uma parte crescente da eletricidade."],
+["bandwidth","noun","largura de banda","Capacidade de transmissão de dados de uma rede; no uso informal, 'ter tempo/energia'.","Video calls require high bandwidth.","Chamadas de vídeo exigem muita largura de banda."],
+["to deploy","verb","implantar; colocar em operação","Em tecnologia, lançar um sistema para uso real: deploy a model.","The company deployed the new software last month.","A empresa implantou o novo software no mês passado."],
+["robust","adjective","robusto; resistente (a erros ou falhas)","Em tecnologia e estatística: a robust system continua funcionando sob condições difíceis; robust results = resultados confiáveis.","The results remained robust even with a smaller sample.","Os resultados continuaram robustos mesmo com uma amostra menor."],
+["trade-off","noun","compromisso; troca (ganhar um lado, perder outro)","Comum em engenharia e design: a trade-off between speed and accuracy.","There is a trade-off between battery life and performance.","Há um compromisso entre duração da bateria e desempenho."]
+],
+"Humanas / Sociais": [
+["society","noun","sociedade","Cognato fácil, mas essencial: modern society, civil society. Adjetivo: social; advérbio: socially.","Technology has changed the way society communicates.","A tecnologia mudou a forma como a sociedade se comunica."],
+["inequality","noun","desigualdade","Muito comum: income inequality, gender inequality. Oposto: equality.","Income inequality has grown in many countries.","A desigualdade de renda cresceu em muitos países."],
+["policy","noun","política pública; diretriz","Cuidado: policy NÃO é 'polícia'. Aparece em public policy, education policy, policymakers (formuladores de políticas).","The new policy aims to reduce school dropout.","A nova política busca reduzir a evasão escolar."],
+["identity","noun","identidade","Muito usado em sociologia e estudos culturais: cultural identity, national identity.","Language plays a central role in cultural identity.","A língua tem um papel central na identidade cultural."],
+["welfare","noun","bem-estar social; assistência social","Welfare state = Estado de bem-estar social. Também 'animal welfare' (bem-estar animal).","The welfare system supports families with low incomes.","O sistema de assistência social apoia famílias de baixa renda."],
+["governance","noun","governança","Forma de gestão e tomada de decisão em instituições, empresas e governos: good governance.","Strong governance is essential for effective public institutions.","Uma governança forte é essencial para instituições públicas eficazes."],
+["workforce","noun","força de trabalho","Conjunto de trabalhadores de um país ou empresa: skilled workforce, workforce participation.","The workforce is becoming older in many countries.","A força de trabalho está envelhecendo em muitos países."],
+["literacy","noun","alfabetização; letramento","Capacidade de ler e escrever; amplia-se para digital literacy, financial literacy.","Literacy rates have risen over the past century.","As taxas de alfabetização aumentaram ao longo do último século."],
+["discourse","noun","discurso (conjunto de falas/textos sobre um tema)","Em humanas, 'discourse' é a forma de falar sobre um assunto: political discourse. Não é só 'speech'.","Public discourse about migration has changed over time.","O discurso público sobre migração mudou ao longo do tempo."],
+["trend","noun","tendência","Aparece em textos de dados e pesquisa: a growing trend, long-term trend.","There is a clear trend toward remote work.","Há uma clara tendência ao trabalho remoto."],
+["perception","noun","percepção","Como as pessoas veem algo: public perception, perception of risk.","Media coverage can shape public perception.","A cobertura da mídia pode moldar a percepção pública."],
+["institution","noun","instituição","Escolas, governos, igrejas, empresas: educational institution, financial institutions.","Universities are key institutions in any society.","As universidades são instituições-chave em qualquer sociedade."],
+["consensus","noun","consenso","Concordância geral: reach a consensus, scientific consensus. Cuidado: não é 'censo' (census).","There is a broad consensus among researchers on this point.","Há um amplo consenso entre os pesquisadores sobre esse ponto."],
+["bias","noun","viés; preconceito","Em pesquisa, distorção que afeta resultados (selection bias); no social, preconceito.","Researchers must avoid bias when selecting participants.","Os pesquisadores devem evitar viés ao selecionar os participantes."],
+["inflation","noun","inflação","Aumento geral de preços: high inflation, inflation rate. Verbo 'inflate' = inflar.","High inflation reduces the purchasing power of salaries.","A inflação alta reduz o poder de compra dos salários."],
+["migration","noun","migração","Movimento de pessoas entre regiões ou países: rural-urban migration, migrants.","Migration from rural areas to cities increased rapidly.","A migração das áreas rurais para as cidades aumentou rapidamente."],
+["poverty","noun","pobreza","Muito comum em ciências sociais: poverty line (linha de pobreza), extreme poverty.","The program helped lift many families out of poverty.","O programa ajudou muitas famílias a saírem da pobreza."],
+["legislation","noun","legislação","Conjunto de leis; incontável (não tem plural): new legislation. Uma lei = a law ou an act.","New legislation protects workers' rights.","A nova legislação protege os direitos dos trabalhadores."],
+["inclusion","noun","inclusão","Em educação e sociedade: social inclusion, inclusive education.","Inclusion policies aim to reduce social exclusion.","As políticas de inclusão buscam reduzir a exclusão social."],
+["to empower","verb","empoderar; dar autonomia","Ligado a autonomia e participação: empower women, community empowerment.","Education empowers people to make informed decisions.","A educação dá às pessoas autonomia para tomar decisões informadas."],
+["shift","noun / verb","mudança; mudar","Mudança importante de posição ou tendência: a shift in attitudes, shift toward.","There has been a shift from manufacturing to services.","Houve uma mudança da indústria para os serviços."],
+["stakeholder","noun","parte interessada","Qualquer pessoa ou grupo afetado por uma decisão: involve stakeholders.","Policymakers should consult all stakeholders.","Os formuladores de políticas devem consultar todas as partes interessadas."],
+["enrollment","noun","matrícula","Em educação: school enrollment (matrícula escolar), enrollment rate. No inglês britânico: enrolment.","University enrollment rose sharply in the 2000s.","A matrícula universitária subiu bastante nos anos 2000."],
+["to address","verb","tratar; enfrentar (um problema)","Em textos acadêmicos, 'address an issue' = abordar/enfrentar uma questão. Não é só 'endereçar'.","The study addresses the causes of student dropout.","O estudo aborda as causas da evasão escolar."],
+["access","noun / verb","acesso; acessar","Muito comum: access to education, access to healthcare. Preposição que acompanha: access TO.","Access to clean water remains limited in some regions.","O acesso à água limpa continua limitado em algumas regiões."]
+]
+};
+
+/* ══ GRAMMAR: teoria por tópico ══ */
+// Conteúdo teórico de gramática. Cada tópico: { id, titulo, resumo, secoes:[{h, html}] }
+// Classes úteis no html: g-ex (exemplos), g-tip (dica TEAP), g-table (tabela), g-no (erro comum)
+const GRAMMAR = [
+{ id:"to-be", titulo:"Verb to be: is × are (am, was, were)", resumo:"Quando usar is, are e am — e como achar o sujeito certo.",
+ secoes:[
+ {h:"Presente: am / is / are", html:`
+<table class="g-table"><tr><th>Sujeito</th><th>Verbo</th><th>Exemplo</th></tr>
+<tr><td>I</td><td>am</td><td>I am a student.</td></tr>
+<tr><td>he / she / it, singular (uma coisa)</td><td>is</td><td>The soil is dry.</td></tr>
+<tr><td>you / we / they, plural (várias coisas)</td><td>are</td><td>The results are clear.</td></tr></table>
+<p><b>Regra de ouro:</b> <b>is</b> = uma coisa; <b>are</b> = várias.</p>`},
+ {h:"Passado: was / were", html:`
+<p><b>was</b> para I / he / she / it; <b>were</b> para you / we / they e plurais.</p>
+<div class="g-ex">The sample was small. · The samples were small.</div>`},
+ {h:"Negativa e pergunta", html:`
+<p>Negativa: coloque <b>not</b> depois do verbo (is not = isn't, are not = aren't). Pergunta: inverta verbo e sujeito.</p>
+<div class="g-ex">The data are not reliable. · Is the method valid? · Are these results new?</div>`},
+ {h:"Como achar o sujeito (cuidado no texto acadêmico)", html:`
+<p>Muitas vezes há palavras entre o sujeito e o verbo. O verbo concorda com o <b>sujeito</b>, não com a palavra que está mais perto.</p>
+<div class="g-ex">The <b>results</b> of the study <b>are</b> promising. (sujeito: results, não study)<br>The <b>effect</b> of these drugs <b>is</b> unclear. (sujeito: effect)</div>
+<div class="g-tip"><b>No TEAP:</b> ao ler "is" ou "are", volte e ache o sujeito antes de responder. Isso ajuda em Referência pronominal e em Compreensão de Sentença.</div>`}
+ ]},
+
+{ id:"simple-present", titulo:"Simple Present", resumo:"Hábitos, fatos gerais e verdades científicas.",
+ secoes:[
+ {h:"Quando usar", html:`
+<ul><li><b>Hábitos e rotinas:</b> She studies every morning.</li>
+<li><b>Fatos e verdades gerais:</b> Water boils at 100°C.</li>
+<li><b>Descrições de pesquisa e de textos:</b> The study shows that sleep improves memory.</li>
+<li><b>Horários fixos:</b> The exam starts at 9 a.m.</li></ul>
+<p><b>Palavras comuns:</b> always, usually, often, sometimes, never, every day.</p>`},
+ {h:"Formas", html:`
+<table class="g-table"><tr><th></th><th>Forma</th><th>Exemplo</th></tr>
+<tr><td>Afirmativa (I, you, we, they)</td><td>verbo base</td><td>They study soil.</td></tr>
+<tr><td>Afirmativa (he, she, it)</td><td>verbo + s / es</td><td>She studies soil.</td></tr>
+<tr><td>Negativa</td><td>do / does + not + verbo base</td><td>He does not (doesn't) study soil.</td></tr>
+<tr><td>Pergunta</td><td>Do / Does + sujeito + verbo base</td><td>Does she study soil?</td></tr></table>
+<div class="g-no"><b>Erro comum:</b> "She doesn't studies" ✗ → "She doesn't study" ✓ (depois de does/doesn't, o verbo fica na forma base).</div>`},
+ {h:"Ortografia da 3ª pessoa (he / she / it)", html:`
+<ul><li>Maioria dos verbos: + <b>s</b> (work → works).</li>
+<li>Terminados em s, sh, ch, x, o: + <b>es</b> (watch → watches, go → goes).</li>
+<li>Consoante + y: troque y por <b>ies</b> (study → studies). Vogal + y: só +s (play → plays).</li>
+<li>Exceção: have → <b>has</b>.</li></ul>`},
+ {h:"Posição dos advérbios de frequência", html:`
+<p>Vão <b>antes do verbo principal</b> e <b>depois do verbo to be</b>.</p>
+<div class="g-ex">She <b>always</b> reads before class. · He is <b>never</b> late.</div>`}
+ ]},
+
+{ id:"present-continuous", titulo:"Present Continuous", resumo:"Ações em andamento, situações temporárias e mudanças em curso.",
+ secoes:[
+ {h:"Forma", html:`
+<p><b>am / is / are + verbo com -ing</b></p>
+<div class="g-ex">I am studying. · She is working. · They are measuring the soil.</div>
+<p>Negativa: <i>is not (isn't) studying</i>. Pergunta: <i>Are they measuring?</i></p>`},
+ {h:"Quando usar", html:`
+<ul><li><b>Ação acontecendo agora:</b> The students are taking the test.</li>
+<li><b>Situação temporária:</b> He is living in São Paulo this year.</li>
+<li><b>Mudança em curso (muito comum em textos):</b> Global temperatures are rising.</li>
+<li><b>Planos já marcados para o futuro:</b> We are meeting on Friday.</li></ul>
+<p><b>Palavras comuns:</b> now, at the moment, currently, these days, nowadays, still.</p>`},
+ {h:"Ortografia do -ing", html:`
+<ul><li>Terminado em <b>e</b>: tire o e (make → making).</li>
+<li>Consoante-vogal-consoante em sílaba tônica: dobre a consoante (run → running, stop → stopping).</li>
+<li>Terminado em <b>ie</b>: lie → lying.</li></ul>`},
+ {h:"Verbos que normalmente não vão para o -ing (stative verbs)", html:`
+<p>Verbos de estado, opinião e sentimento costumam ficar no simple present: <b>know, understand, believe, want, need, like, love, hate, belong, seem, prefer</b>.</p>
+<div class="g-ex">I know the answer. ✓ · I am knowing the answer. ✗</div>`},
+ {h:"Simple Present × Present Continuous", html:`
+<table class="g-table"><tr><th>Simple Present</th><th>Present Continuous</th></tr>
+<tr><td>Hábito ou fato geral</td><td>Ação agora ou temporária</td></tr>
+<tr><td>Farmers plant corn in spring.</td><td>Farmers are planting corn now.</td></tr></table>
+<div class="g-tip"><b>No TEAP:</b> "are rising", "is increasing", "are changing" indicam uma mudança que está acontecendo — procure essa ideia nas alternativas.</div>`}
+ ]},
+
+{ id:"simple-past", titulo:"Simple Past", resumo:"Ações terminadas em um momento definido do passado.",
+ secoes:[
+ {h:"Quando usar", html:`
+<p>Para ações <b>concluídas</b> no passado, com tempo definido ou claro pelo contexto.</p>
+<div class="g-ex">The researchers collected samples in 2019. · We finished the test yesterday.</div>
+<p><b>Palavras comuns:</b> yesterday, last week / year, in 2010, two days ago, when I was young.</p>`},
+ {h:"Verbos regulares: -ed", html:`
+<ul><li>Maioria: + <b>ed</b> (work → worked).</li>
+<li>Terminados em e: + <b>d</b> (live → lived).</li>
+<li>Consoante + y: y → <b>ied</b> (study → studied).</li>
+<li>Consoante-vogal-consoante curto: dobra a consoante (stop → stopped).</li></ul>
+<p><b>Pronúncia do -ed:</b> /t/ (worked), /d/ (played) e /ɪd/ depois de t ou d (wanted, needed).</p>`},
+ {h:"Verbos irregulares (os mais frequentes)", html:`
+<table class="g-table"><tr><th>Base</th><th>Passado</th><th>Base</th><th>Passado</th></tr>
+<tr><td>be</td><td>was / were</td><td>make</td><td>made</td></tr>
+<tr><td>have</td><td>had</td><td>take</td><td>took</td></tr>
+<tr><td>go</td><td>went</td><td>find</td><td>found</td></tr>
+<tr><td>see</td><td>saw</td><td>write</td><td>wrote</td></tr>
+<tr><td>do</td><td>did</td><td>begin</td><td>began</td></tr>
+<tr><td>say</td><td>said</td><td>build</td><td>built</td></tr>
+<tr><td>get</td><td>got</td><td>show</td><td>showed</td></tr></table>`},
+ {h:"Negativa e pergunta", html:`
+<p>Use <b>did / did not (didn't)</b> + verbo na forma base — para regulares e irregulares.</p>
+<div class="g-ex">They did not find any difference. · Did she go to the lab?</div>
+<div class="g-no"><b>Erro comum:</b> "Did she went?" ✗ → "Did she go?" ✓ (o passado já está no did).</div>`}
+ ]},
+
+{ id:"present-perfect", titulo:"Present Perfect", resumo:"Liga o passado ao presente: experiências, resultados e ações que continuam.",
+ secoes:[
+ {h:"Forma", html:`
+<p><b>have / has + particípio passado</b></p>
+<table class="g-table"><tr><th></th><th>Exemplo</th></tr>
+<tr><td>Afirmativa</td><td>She has finished the report.</td></tr>
+<tr><td>Negativa</td><td>They have not (haven't) found it.</td></tr>
+<tr><td>Pergunta</td><td>Have you ever read this article?</td></tr></table>
+<p>Particípios regulares terminam em -ed. Irregulares frequentes: be → <b>been</b>, go → <b>gone / been</b>, do → <b>done</b>, see → <b>seen</b>, take → <b>taken</b>, write → <b>written</b>, show → <b>shown</b>, find → <b>found</b>.</p>`},
+ {h:"Quando usar", html:`
+<ul><li><b>Experiência de vida (sem dizer quando):</b> I have read this book.</li>
+<li><b>Ação que começou no passado e continua:</b> We have lived here for five years.</li>
+<li><b>Resultado visível agora:</b> The temperature has risen.</li>
+<li><b>Ações recentes:</b> just, already, yet, recently — She has just left.</li></ul>
+<p><b>Palavras comuns:</b> ever, never, already, yet, just, recently, so far, for, since.</p>`},
+ {h:"Present Perfect × Simple Past", html:`
+<table class="g-table"><tr><th>Present Perfect</th><th>Simple Past</th></tr>
+<tr><td>Sem tempo definido, ligado ao presente</td><td>Tempo definido e terminado</td></tr>
+<tr><td>I have visited Rio.</td><td>I visited Rio in 2020.</td></tr></table>
+<div class="g-no"><b>Erro comum:</b> não use present perfect com "yesterday", "last year", "in 2015", "ago" ✗. Nesses casos use simple past ✓.</div>`},
+ {h:"Presente em textos acadêmicos", html:`
+<div class="g-ex">Studies <b>have shown</b> that ... · Researchers <b>have found</b> a link between ... · Climate change <b>has affected</b> food production.</div>
+<div class="g-tip"><b>No TEAP:</b> "have shown / has been shown / have found" costuma introduzir evidências e conclusões — ótimo para Ideia Central e Compreensão de Parágrafo.</div>`}
+ ]},
+
+{ id:"so-such", titulo:"So × Such", resumo:"Duas formas de dar ênfase — a diferença está no que vem depois.",
+ secoes:[
+ {h:"So + adjetivo / advérbio", html:`
+<div class="g-ex">The test was <b>so</b> difficult. · She speaks <b>so</b> quickly.</div>`},
+ {h:"Such + (a / an) + (adjetivo) + substantivo", html:`
+<div class="g-ex">It was <b>such</b> a difficult test. · They are <b>such</b> good students. · It was <b>such</b> a surprise.</div>
+<p>Com substantivos contáveis no singular, use <b>a / an</b> depois de such. No plural ou incontável, não usa artigo.</p>`},
+ {h:"Resumo", html:`
+<table class="g-table"><tr><th>Estrutura</th><th>Exemplo</th></tr>
+<tr><td>so + adjetivo</td><td>so important</td></tr>
+<tr><td>so + advérbio</td><td>so quickly</td></tr>
+<tr><td>so much / so many / so few / so little + substantivo</td><td>so many people</td></tr>
+<tr><td>such + a / an + adjetivo + substantivo</td><td>such an important study</td></tr>
+<tr><td>such + adjetivo + substantivo (plural / incontável)</td><td>such important results</td></tr></table>
+<div class="g-no"><b>Erros comuns:</b> "such important" ✗ → "so important" ✓ · "so a good idea" ✗ → "such a good idea" ✓.</div>`},
+ {h:"Ênfase + consequência: so / such ... that", html:`
+<div class="g-ex">The exam was <b>so</b> long <b>that</b> many students did not finish. · It was <b>such</b> a long exam <b>that</b> many students did not finish.</div>`},
+ {h:"So como conectivo (consequência)", html:`
+<p>No início de uma oração, <b>so</b> também significa "então, por isso" (consequência).</p>
+<div class="g-ex">The data were incomplete, <b>so</b> the researchers repeated the experiment.</div>
+<div class="g-tip"><b>No TEAP:</b> so = therefore / as a result. Veja o Kit de sobrevivência (conectivos de consequência).</div>`}
+ ]},
+
+{ id:"also-too", titulo:"Also × Too × As well × Either", resumo:"Quatro formas de dizer 'também' — cada uma em um lugar da frase.",
+ secoes:[
+ {h:"Posição de cada palavra", html:`
+<table class="g-table"><tr><th>Palavra</th><th>Posição</th><th>Exemplo</th></tr>
+<tr><td><b>also</b></td><td>antes do verbo principal; depois de to be e de auxiliares</td><td>She also speaks French. · He is also a teacher. · They have also finished.</td></tr>
+<tr><td><b>too</b></td><td>no fim da frase afirmativa</td><td>I like this method too.</td></tr>
+<tr><td><b>as well</b></td><td>no fim da frase afirmativa</td><td>I like this method as well.</td></tr>
+<tr><td><b>either</b></td><td>no fim da frase negativa</td><td>I don't like it either.</td></tr></table>`},
+ {h:"Observações", html:`
+<ul><li><b>Either</b> é o "também não": usado só em frases negativas.</li>
+<li><b>Also</b> no começo da frase ("Also, ...") aparece, mas em textos formais prefira <i>In addition</i> ou <i>Moreover</i>.</li>
+<li><b>Too</b> tem outro sentido: <b>too + adjetivo</b> = demais, mais do que o necessário.</li></ul>
+<div class="g-ex">The test was too long. (longo demais) · The test was long too. (também longo)</div>
+<div class="g-no"><b>Erros comuns:</b> "I don't like it too" ✗ → "I don't like it either" ✓ · "She speaks also French" ✗ → "She also speaks French" ✓.</div>`}
+ ]},
+
+{ id:"for-since", titulo:"For × Since × Ago", resumo:"Como expressar duração e ponto de partida.",
+ secoes:[
+ {h:"For + período de tempo", html:`
+<p>Diz <b>quanto tempo</b> dura algo.</p>
+<div class="g-ex">She has studied English <b>for</b> three years. · They waited <b>for</b> two hours.</div>`},
+ {h:"Since + ponto de partida", html:`
+<p>Diz <b>desde quando</b>. Vem com uma data, um dia ou um acontecimento.</p>
+<div class="g-ex">She has studied English <b>since</b> 2023. · It has rained <b>since</b> Monday. · I have lived here <b>since</b> I was a child.</div>`},
+ {h:"Ago + simple past", html:`
+<p><b>Ago</b> = "atrás", conta a partir de agora, e usa-se com o simple past.</p>
+<div class="g-ex">She started studying English three years <b>ago</b>.</div>`},
+ {h:"Resumo e erros comuns", html:`
+<table class="g-table"><tr><th>Palavra</th><th>Usa com</th><th>Tempo verbal</th></tr>
+<tr><td>for</td><td>período (3 years, two weeks)</td><td>present perfect (ou simple past)</td></tr>
+<tr><td>since</td><td>ponto de partida (2020, Monday)</td><td>present perfect</td></tr>
+<tr><td>ago</td><td>período + ago</td><td>simple past</td></tr></table>
+<div class="g-no"><b>Erro comum:</b> "since three years" ✗ → "for three years" ✓.</div>`}
+ ]},
+
+{ id:"because", titulo:"Because × Because of (due to, owing to)", resumo:"Quando vem uma oração e quando vem um substantivo.",
+ secoes:[
+ {h:"Because + oração (sujeito + verbo)", html:`
+<div class="g-ex">The crops failed <b>because</b> there was little rain.</div>`},
+ {h:"Because of / due to / owing to + substantivo ou -ing", html:`
+<div class="g-ex">The crops failed <b>because of</b> the drought. · The delay was <b>due to</b> technical problems. · <b>Owing to</b> the heavy rain, the test was postponed.</div>
+<p><b>Due to</b> e <b>owing to</b> são mais formais e comuns em textos acadêmicos.</p>`},
+ {h:"Since e as também indicam causa", html:`
+<div class="g-ex"><b>Since</b> the results were unclear, the team repeated the experiment.</div>
+<p>Nesse sentido, <b>since</b> = "já que" (não confunda com since de tempo).</p>
+<div class="g-no"><b>Erro comum:</b> "because the drought" ✗ → "because of the drought" ✓ · "because of there was little rain" ✗ → "because there was little rain" ✓.</div>
+<div class="g-tip"><b>No TEAP:</b> because, since, due to e owing to marcam causa: a resposta de "why" costuma estar logo depois.</div>`}
+ ]},
+
+{ id:"wh-questions", titulo:"WH questions: where, when, what, who, why, how, which", resumo:"O que cada palavra de pergunta pergunta — e como aparecem nas questões da prova.",
+ secoes:[
+ {h:"Significado de cada palavra", html:`
+<table class="g-table"><tr><th>Palavra</th><th>Pergunta por</th><th>Exemplo</th></tr>
+<tr><td>what</td><td>o quê / qual (coisa)</td><td>What is the main idea?</td></tr>
+<tr><td>who</td><td>quem</td><td>Who wrote the study?</td></tr>
+<tr><td>where</td><td>onde (lugar)</td><td>Where was the sample collected?</td></tr>
+<tr><td>when</td><td>quando (tempo)</td><td>When did the change begin?</td></tr>
+<tr><td>why</td><td>por quê (causa)</td><td>Why did the crops fail?</td></tr>
+<tr><td>how</td><td>como (modo); how much / many = quanto(s)</td><td>How do farmers reduce waste?</td></tr>
+<tr><td>which</td><td>qual (entre opções conhecidas)</td><td>Which statement is correct?</td></tr>
+<tr><td>whose</td><td>de quem</td><td>Whose data were used?</td></tr></table>
+<div class="g-no"><b>Cuidado:</b> where (lugar) × when (tempo) são muito confundidos. Where → lugar; when → tempo.</div>`},
+ {h:"Estrutura da pergunta", html:`
+<p><b>Palavra WH + auxiliar + sujeito + verbo</b></p>
+<div class="g-ex">Where <b>do</b> the students study? · When <b>did</b> the experiment start? · Why <b>is</b> the result important?</div>
+<p>Se a palavra WH é o <b>sujeito</b> da pergunta, não há auxiliar: <i>Who wrote this? · What happened?</i></p>`},
+ {h:"Nas questões do TEAP", html:`
+<div class="g-ex">According to the text, <b>why</b> do many people fail to undergo screening?<br>According to the text, <b>what</b> transformed people into food consumers?<br><b>Which</b> statement is correct, according to the text?</div>
+<div class="g-tip"><b>No TEAP:</b> leia primeiro a palavra WH. Ela diz que tipo de informação procurar (causa, tempo, lugar, pessoa) antes de você voltar ao texto.</div>`}
+ ]},
+
+{ id:"pronouns", titulo:"Pronomes e referência (it, they, this, which)", resumo:"Os tipos de pronome e como descobrir a que palavra eles se referem.",
+ secoes:[
+ {h:"Tipos de pronome", html:`
+<table class="g-table"><tr><th>Sujeito</th><th>Objeto</th><th>Adj. possessivo</th><th>Pron. possessivo</th></tr>
+<tr><td>I</td><td>me</td><td>my</td><td>mine</td></tr>
+<tr><td>you</td><td>you</td><td>your</td><td>yours</td></tr>
+<tr><td>he</td><td>him</td><td>his</td><td>his</td></tr>
+<tr><td>she</td><td>her</td><td>her</td><td>hers</td></tr>
+<tr><td>it</td><td>it</td><td>its</td><td>—</td></tr>
+<tr><td>we</td><td>us</td><td>our</td><td>ours</td></tr>
+<tr><td>they</td><td>them</td><td>their</td><td>theirs</td></tr></table>
+<div class="g-no"><b>Cuidado:</b> its (de algo) × it's (it is). Their (deles) × there (lá) × they're (they are).</div>`},
+ {h:"Demonstrativos e relativos", html:`
+<ul><li><b>this / these</b> (perto) e <b>that / those</b> (longe): "This study ..." retoma o que acabou de ser dito.</li>
+<li><b>who</b> (pessoas), <b>which</b> (coisas), <b>that</b> (pessoas ou coisas), <b>whose</b> (posse): "The method, <b>which</b> is cheap, ..."</li></ul>`},
+ {h:"Como descobrir a que palavra o pronome se refere", html:`
+<ul><li><b>it, its</b> → uma coisa ou ideia no singular.</li>
+<li><b>they, them, their</b> → plural (pessoas ou coisas).</li>
+<li><b>this / these + substantivo</b> → retoma a ideia que acabou de ser dita, às vezes a frase toda.</li>
+<li><b>which</b> → o substantivo imediatamente antes, ou a ideia da oração anterior.</li>
+<li><b>those who</b> → "as pessoas que".</li></ul>
+<p><b>Método (4 pontos na prova):</b> volte à frase anterior, liste os substantivos candidatos, troque o pronome por cada candidato e veja se a frase faz sentido.</p>
+<div class="g-ex">Teachers have nothing like these reviews. <b>They</b> are on their own. → <b>They</b> = teachers.</div>`}
+ ]},
+
+{ id:"connectors", titulo:"Conectivos: contraste, consequência, adição, causa", resumo:"As placas de trânsito do texto: como cada conectivo funciona na frase.",
+ secoes:[
+ {h:"Contraste", html:`
+<table class="g-table"><tr><th>Conectivo</th><th>Estrutura</th><th>Exemplo</th></tr>
+<tr><td>but / yet</td><td>entre duas orações</td><td>The method is cheap, but it is slow.</td></tr>
+<tr><td>however / nevertheless</td><td>começa uma nova frase, com vírgula</td><td>The method is cheap. However, it is slow.</td></tr>
+<tr><td>although / even though</td><td>+ oração (sujeito + verbo)</td><td>Although it is cheap, it is slow.</td></tr>
+<tr><td>despite / in spite of</td><td>+ substantivo ou -ing</td><td>Despite its low cost, it is slow.</td></tr>
+<tr><td>whereas / while</td><td>compara duas coisas</td><td>Soil A is rich, whereas soil B is poor.</td></tr></table>
+<div class="g-tip"><b>No TEAP:</b> depois de however, although, whereas e nevertheless, a ideia muda (contrário do que veio antes). Isso ajuda a achar a ideia principal e a descobrir o sentido de palavras novas.</div>`},
+ {h:"Consequência", html:`
+<p><b>therefore, thus, hence, as a result, consequently, so</b></p>
+<div class="g-ex">The rainfall was low. <b>As a result</b>, yields decreased. · The data were incomplete; <b>therefore</b>, the study was repeated.</div>`},
+ {h:"Adição, causa, exemplo e conclusão", html:`
+<table class="g-table"><tr><th>Função</th><th>Conectivos</th></tr>
+<tr><td>Adição</td><td>moreover, furthermore, in addition, also</td></tr>
+<tr><td>Causa</td><td>because, since, due to, owing to</td></tr>
+<tr><td>Exemplo</td><td>for example, for instance, such as</td></tr>
+<tr><td>Conclusão</td><td>in conclusion, overall, in summary</td></tr></table>`},
+ {h:"Pontuação", html:`
+<p>Conectivos no começo da frase (however, therefore, moreover) levam <b>vírgula depois</b>. Ligando duas orações na mesma frase, costumam vir depois de <b>ponto e vírgula</b> e antes de vírgula: <i>The method is cheap; however, it is slow.</i></p>`}
+ ]},
+
+{ id:"quantifiers", titulo:"Much × Many × A lot of × Few × Little", resumo:"Como escolher o quantificador certo para contáveis e incontáveis.",
+ secoes:[
+ {h:"Contáveis × incontáveis", html:`
+<table class="g-table"><tr><th></th><th>Contável (plural)</th><th>Incontável</th></tr>
+<tr><td>muito</td><td>many</td><td>much</td></tr>
+<tr><td>pouco (insuficiente, negativo)</td><td>few</td><td>little</td></tr>
+<tr><td>algum / um pouco (suficiente, positivo)</td><td>a few</td><td>a little</td></tr>
+<tr><td>muito (qualquer tipo, afirmativa)</td><td colspan="2">a lot of / lots of</td></tr></table>
+<div class="g-ex">There are <b>many</b> studies. · There is <b>much</b> evidence. · Few researchers agree. · There is little water.</div>`},
+ {h:"Few × a few e little × a little", html:`
+<p><b>few / little</b> = quase nenhum (ideia negativa). <b>a few / a little</b> = alguns/um pouco (ideia positiva).</p>
+<div class="g-ex">Few people passed the test. (quase ninguém) · A few people passed the test. (algumas pessoas)</div>`},
+ {h:"Many e much em frases", html:`
+<p><b>Much / many</b> aparecem mais em perguntas e negativas: <i>How much water? · There aren't many samples.</i> Em afirmativas, prefira <b>a lot of</b>.</p>
+<div class="g-ex">We collected a lot of data. ✓ · We collected much data. (formal, menos comum)</div>
+<div class="g-no"><b>Erro comum:</b> "many informations" ✗ → "a lot of information" ✓ (information é incontável: não tem plural).</div>`}
+ ]},
+
+{ id:"passive", titulo:"Passive Voice (voz passiva)", resumo:"Muito comum em textos acadêmicos: quando importa mais a ação do que quem a fez.",
+ secoes:[
+ {h:"Forma", html:`
+<p><b>be (no tempo certo) + particípio passado</b></p>
+<table class="g-table"><tr><th>Tempo</th><th>Exemplo</th></tr>
+<tr><td>Simple present</td><td>Samples are collected every month.</td></tr>
+<tr><td>Simple past</td><td>Samples were collected in 2022.</td></tr>
+<tr><td>Present perfect</td><td>The samples have been analyzed.</td></tr>
+<tr><td>Futuro (will)</td><td>The results will be published soon.</td></tr></table>`},
+ {h:"Ativa × passiva", html:`
+<table class="g-table"><tr><th>Ativa</th><th>Passiva</th></tr>
+<tr><td>Researchers collected the samples.</td><td>The samples were collected (by researchers).</td></tr>
+<tr><td>Farmers use this method.</td><td>This method is used by farmers.</td></tr></table>
+<p>O objeto da frase ativa vira sujeito na passiva. O agente ("by ...") só aparece se for importante.</p>`},
+ {h:"Quando usar", html:`
+<ul><li>Quando <b>quem fez</b> é desconhecido, óbvio ou irrelevante.</li>
+<li>Em <b>métodos e resultados</b> de pesquisa: "Data were analyzed using..."</li>
+<li>Para destacar o <b>assunto</b> da frase: "Plastic is found in almost every ocean."</li></ul>
+<div class="g-tip"><b>No TEAP:</b> ao ver "was/were/is/are + particípio", pergunte: <i>quem fez?</i> e <i>o que sofreu a ação?</i> — a ideia da Compreensão de Sentença costuma estar na troca ativa/passiva.</div>`}
+ ]}
+];
+
 /* ══════════════════════════════════════════════════════════════════
    MOTOR — não precisa editar daqui pra baixo
    ══════════════════════════════════════════════════════════════════ */
@@ -1497,20 +1967,23 @@ function doLogout() {
 }
 function enterMenu() {
   $('greet-name').textContent = studentName();
+  if (!getArea()) { renderAreaOptions(); show('screen-area'); return; }
   renderSimuladosList();
   renderPraticaList();
   show('screen-menu');
+  showTab(state.tab || 'sim');
 }
 window.addEventListener('load', () => { if (studentKey()) enterMenu(); else initLogin(); });
 
 function showTab(tab) {
-  $('tab-sim').classList.toggle('active', tab === 'sim');
-  $('tab-prat').classList.toggle('active', tab === 'prat');
-  $('tab-dados').classList.toggle('active', tab === 'dados');
-  $('list-sim').style.display = tab === 'sim' ? 'block' : 'none';
-  $('list-prat').style.display = tab === 'prat' ? 'block' : 'none';
-  $('list-dados').style.display = tab === 'dados' ? 'block' : 'none';
+  ['sim','prat','vocab','gram','dados'].forEach(t => {
+    $('tab-' + t).classList.toggle('active', tab === t);
+    $('list-' + t).style.display = tab === t ? 'block' : 'none';
+  });
+  state.tab = tab;
   if (tab === 'dados') renderDadosList();
+  if (tab === 'vocab') renderVocab();
+  if (tab === 'gram') renderGrammarList();
 }
 
 /* ── LISTA DE SIMULADOS ── */
@@ -1827,6 +2300,102 @@ function answerPratica(letra, q) {
 }
 function nextPratica() { state.praticaIndex++; renderPratica(); }
 
+/* ── ÁREA DO ALUNO ── */
+const AREAS_PROVA = [
+  { nome: 'Agrárias', sub: 'Agrárias / Veterinárias' },
+  { nome: 'Biológicas / Saúde', sub: 'Biológicas / Saúde' },
+  { nome: 'Exatas / Tecnológicas', sub: 'Exatas / Tecnológicas' },
+  { nome: 'Humanas / Sociais', sub: 'Humanas / Sociais' },
+];
+function areaKey() { return 'teap_area_' + studentKey(); }
+function getArea() { try { return localStorage.getItem(areaKey()) || ''; } catch { return ''; } }
+function setArea(nome) { try { localStorage.setItem(areaKey(), nome); } catch {} }
+function renderAreaOptions() {
+  $('area-options').innerHTML = AREAS_PROVA.map(a =>
+    `<button class="area-opt" onclick="chooseArea('${a.nome}')"><strong>${a.nome}</strong><span>${a.sub}</span></button>`).join('');
+}
+function chooseArea(nome) { setArea(nome); state.tab = 'vocab'; enterMenu(); }
+function changeArea() { try { localStorage.removeItem(areaKey()); } catch {} enterMenu(); }
+
+/* ── VOCABULARY: uma palavra nova por dia ── */
+function dayNumber(offset) {
+  const d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000) - (offset || 0);
+}
+function vocabOfDay(area, offset) {
+  const lista = VOCAB[area] || [];
+  if (!lista.length) return null;
+  const idx = ((dayNumber(offset) % lista.length) + lista.length) % lista.length;
+  const r = lista[idx];
+  return { w: r[0], tipo: r[1], pt: r[2], uso: r[3], ex: r[4], exPt: r[5] };
+}
+function vocabLearnedKey() { return 'teap_vocab_ok_' + studentKey(); }
+function vocabLearned() { try { return JSON.parse(localStorage.getItem(vocabLearnedKey()) || '[]'); } catch { return []; } }
+function toggleVocabLearned(id) {
+  const l = vocabLearned(); const i = l.indexOf(id);
+  if (i >= 0) l.splice(i, 1); else l.push(id);
+  try { localStorage.setItem(vocabLearnedKey(), JSON.stringify(l)); } catch {}
+  renderVocab();
+}
+function renderVocab() {
+  const area = getArea();
+  const el = $('list-vocab');
+  const hoje = vocabOfDay(area, 0);
+  if (!hoje) { el.innerHTML = '<p style="font-size:13px;color:#888;">Sem palavras para esta área.</p>'; return; }
+  const id = area + '|' + hoje.w;
+  const ok = vocabLearned().includes(id);
+  const dataHoje = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  let anteriores = '';
+  for (let k = 1; k <= 7; k++) {
+    const v = vocabOfDay(area, k);
+    const dt = new Date(); dt.setDate(dt.getDate() - k);
+    anteriores += `<div class="vocab-prev"><span><b>${v.w}</b> <span style="color:#aaa;">· ${dt.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span></span><span>${v.pt}</span></div>`;
+  }
+  el.innerHTML = `
+    <div class="vocab-card">
+      <div class="vocab-label">Palavra do dia · ${dataHoje}</div>
+      <h2 class="vocab-word">${hoje.w}</h2>
+      <div class="vocab-meta">${hoje.tipo} · área: ${area}</div>
+      <div class="vocab-pt">${hoje.pt}</div>
+      <div class="vocab-box"><b class="l">Como aparece na sua área</b>${hoje.uso}</div>
+      <div class="vocab-box"><b class="l">Exemplo</b>${hoje.ex}<br><span style="color:#888;">${hoje.exPt}</span></div>
+      <button class="btn-finish" style="background:${ok ? 'var(--green)' : 'var(--black)'}; color:#fff; border:none; border-radius:8px; padding:9px 16px; font-size:12.5px; font-weight:600; cursor:pointer;" onclick="toggleVocabLearned(decodeURIComponent('${encodeURIComponent(id)}'))">${ok ? '✓ Aprendida' : 'Marcar como aprendida'}</button>
+    </div>
+    <div class="vocab-card" style="padding:16px 22px;">
+      <div class="vocab-label" style="color:#888;">Últimos 7 dias</div>
+      ${anteriores}
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#888;">
+      <span>${vocabLearned().filter(x => x.startsWith(area + '|')).length} palavras aprendidas em ${area}</span>
+      <button class="logout-link" onclick="changeArea()">Trocar área</button>
+    </div>`;
+}
+
+/* ── GRAMMAR (teoria) ── */
+function renderGrammarList() {
+  $('list-gram').innerHTML = GRAMMAR.map((g, i) => `
+    <div class="card" onclick="openGrammar(${i})">
+      <div><div class="card-title">${g.titulo}</div><div class="card-sub">${g.resumo}</div></div>
+      <div class="cat-count">›</div>
+    </div>`).join('');
+}
+function openGrammar(i) {
+  state.gramIndex = i;
+  const g = GRAMMAR[i];
+  $('gram-title').textContent = g.titulo;
+  $('gram-resumo').textContent = g.resumo;
+  $('gram-body').innerHTML = g.secoes.map(s => `<div class="g-sec"><h3>${s.h}</h3>${s.html}</div>`).join('');
+  const prev = GRAMMAR[i - 1], next = GRAMMAR[i + 1];
+  $('gram-prev').style.visibility = prev ? 'visible' : 'hidden';
+  $('gram-next').style.visibility = next ? 'visible' : 'hidden';
+  if (prev) $('gram-prev').textContent = '← ' + prev.titulo.split(':')[0].split('(')[0].trim();
+  if (next) $('gram-next').textContent = next.titulo.split(':')[0].split('(')[0].trim() + ' →';
+  show('screen-grammar');
+  window.scrollTo(0, 0);
+}
+function gotoGrammar(d) { openGrammar(state.gramIndex + d); }
+function backToGrammar() { state.tab = 'gram'; enterMenu(); }
+
 /* ── LISTA DE DADOS (histórico: data, acertos, onde errou) ── */
 function renderDadosList() {
   const el = $('list-dados');
@@ -1868,7 +2437,7 @@ function renderDadosList() {
   });
 }
 
-function backToMenu() { stopPratTimer(); renderSimuladosList(); renderPraticaList(); show('screen-menu'); }
+function backToMenu() { stopPratTimer(); renderSimuladosList(); renderPraticaList(); show('screen-menu'); showTab(state.tab || 'sim'); }
 </script>
 </body>
 </html>
